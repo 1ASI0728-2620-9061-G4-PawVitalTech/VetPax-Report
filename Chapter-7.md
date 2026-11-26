@@ -793,24 +793,176 @@ El panel *Contributors* de Web Application identifica **24 commits de Valentino1
 
 **Colaboración y trazabilidad del Sprint 1.** Jira registra el compromiso funcional de cuatro historias y GitHub proporciona una historia de contribuciones, ramas y fusiones. Las capturas de Insights refuerzan la evidencia de trabajo colaborativo en la aplicación web y de integración técnica en el backend, sin demostrar por sí solas la implementación del formulario US16 o del endpoint TS11. La finalización administrativa de una historia, una actividad de commit y la aprobación de sus criterios de aceptación son tres evidencias diferentes, que se documentan por separado en este capítulo.
 
-## 7.3. Validation Interviews
+# 7.3. Validation Interviews
 
-La validación de VetPax considera dos segmentos: **propietarios de mascotas geriátricas o con enfermedades crónicas** y **profesionales/administradores de clínicas veterinarias**. El criterio de la asignatura contempla de **3 a 5 entrevistas por segmento**. En el conjunto de archivos recibido no se adjuntaron grabaciones, fichas de participantes ni resultados de entrevistas; en consecuencia, esta sección documenta el diseño de las sesiones sin presentar respuestas simuladas como hallazgos.
+Para que VetPax se convierta en una solución útil para el cuidado y seguimiento de mascotas geriátricas o con enfermedades crónicas, es necesario validar su propuesta mediante entrevistas directas con los propietarios de mascotas y los profesionales veterinarios.
 
-### 7.3.1. Diseño de Entrevistas
+Estas entrevistas permiten conocer la percepción de los usuarios sobre las funcionalidades implementadas, identificar posibles dificultades durante la navegación y evaluar si la plataforma responde a las necesidades relacionadas con el seguimiento clínico, la administración de medicamentos, los planes de alimentación y la gestión de citas veterinarias.
 
-Las entrevistas se estructuran con una introducción y consentimiento, exploración inicial del contexto del participante, ejecución de tareas en el producto y preguntas de cierre. Para mantener la coherencia con la entrega del **Sprint 1**, la evaluación inicial se enfoca en la Landing Page efectivamente publicada, especialmente en la comprensión del producto (US15) y la identificación de botones de acceso (US19). Los escenarios de registro de interesados (US16) solo podrán evaluarse como flujo real cuando se disponga de la funcionalidad verificable.
+En esta sección, buscamos comprobar que VetPax facilite la continuidad del cuidado de las mascotas, mejore la comunicación entre propietarios y profesionales veterinarios y contribuya a mantener un seguimiento organizado de su salud.
 
-| Segmento | Tareas de validación | Indicadores y preguntas de observación |
-|---|---|---|
-| Propietarios de mascotas | Abrir la Landing Page, explicar qué problema resuelve VetPax, localizar beneficios para propietarios, buscar el acceso a la aplicación móvil | ¿Comprende la propuesta de valor? ¿Encuentra las secciones sin ayuda? ¿Identifica correctamente el botón dirigido a propietarios? |
-| Profesionales y clínicas veterinarias | Abrir la Landing Page, identificar la solución dirigida a clínicas, explicar las funciones clínicas anunciadas y localizar el acceso a la aplicación web | ¿El contenido es entendible para el perfil profesional? ¿Distingue los dos productos? ¿El acceso para clínicas resulta reconocible? |
+### 7.3.1. Diseño de entrevistas
 
-Para cada sesión, la ficha de registro debe recoger la fecha, código o identificación autorizada del participante, segmento, edad y distrito si el participante consiente, duración, tareas, observaciones, dificultades, respuestas textuales autorizadas y enlace de video con su minuto de inicio. Se solicitará consentimiento antes de grabar o difundir testimonios.
+**Objetivos**
 
-### 7.3.2. Registro de Entrevistas
+Recoger información sobre la experiencia, percepción y nivel de aceptación de los propietarios de mascotas geriátricas o con enfermedades crónicas, evaluando la facilidad de uso, el seguimiento del historial clínico, la gestión de citas, los recordatorios de medicación y alimentación, y las funcionalidades de constancia y gamificación.
 
-**Estado de la evidencia recibida:** no se aportaron entrevistas de usuarios ni enlaces de grabación. No se consignan nombres, edades, puntuaciones o testimonios inexistentes. El siguiente formato se deja como instrumento de registro para las sesiones que se realicen:
+Asimismo, evaluar la experiencia de los profesionales veterinarios y representantes de clínicas, considerando la gestión de pacientes, el registro de atenciones clínicas, la consulta de historiales, el seguimiento de la evolución de las mascotas y la administración de citas veterinarias.
+
+### 7.3.2. Entrevistas de validación
+
+Una vez desarrollada la propuesta de VetPax, se realizaron entrevistas de validación con propietarios de mascotas y profesionales veterinarios, con la finalidad de evaluar la aceptación, comprensión y utilidad de las funcionalidades implementadas en la plataforma.
+
+Durante estas entrevistas, se presentó VetPax a los participantes para que pudieran explorar sus principales funcionalidades de acuerdo con el rol que desempeñan.
+
+La validación estuvo orientada a identificar posibles dificultades de navegación, conocer la percepción de los usuarios sobre las funcionalidades disponibles y recoger sugerencias de mejora. Asimismo, se buscó determinar si la solución facilita el seguimiento clínico, la organización de tratamientos, la gestión de citas y la continuidad del cuidado de las mascotas.
+
+**Objetivos**
+
+- Evaluar si los propietarios y profesionales veterinarios comprenden la propuesta de valor y las funcionalidades principales de VetPax.
+- Identificar dificultades de navegación, comprensión y utilización de las aplicaciones móvil y web.
+- Validar la utilidad del historial clínico y el seguimiento de la evolución de las mascotas.
+- Conocer la percepción de los propietarios sobre los recordatorios de medicación, alimentación y citas veterinarias.
+- Evaluar la utilidad de las funcionalidades de gestión de pacientes, agenda y registro de atenciones clínicas para los profesionales veterinarios.
+- Validar la aceptación del sistema de constancia y gamificación como mecanismo para incentivar el cumplimiento de los cuidados.
+- Recopilar observaciones y sugerencias que permitan identificar oportunidades de mejora en VetPax.
+
+---
+
+### Propietario de mascota geriátrica o con enfermedad crónica
+
+##### Presentación del entrevistado
+
+- ¿Cuál es su nombre?
+- ¿Qué edad tiene?
+- ¿Cuántas mascotas tiene actualmente?
+- ¿Qué edad tiene su mascota y qué condición de salud presenta?
+- ¿Hace cuánto tiempo lleva cuidando a su mascota bajo estas condiciones?
+- ¿Con qué frecuencia lleva a su mascota a controles veterinarios?
+
+##### Comprensión y navegación de la aplicación
+
+- ¿Te resultó fácil comprender la propuesta de VetPax y el propósito de la aplicación?
+- ¿Te pareció sencilla la navegación por las diferentes secciones de la aplicación móvil?
+- ¿Pudiste identificar fácilmente las opciones disponibles para gestionar la información de tu mascota?
+- ¿La información presentada en las diferentes pantallas fue clara y fácil de entender?
+- ¿Tuviste alguna dificultad para encontrar o utilizar alguna funcionalidad?
+- ¿Consideras que el diseño y la organización de la aplicación facilitan su utilización?
+
+##### Gestión del historial clínico
+
+- ¿Te resultó sencillo registrar y consultar la información de tu mascota?
+- ¿Consideras útil tener el historial clínico de tu mascota disponible desde tu celular?
+- ¿Te pareció clara la información relacionada con los diagnósticos, observaciones y atenciones veterinarias?
+- ¿Consideras importante poder consultar los antecedentes clínicos de tu mascota cuando acudes a una nueva consulta veterinaria?
+- ¿Qué te pareció poder visualizar la evolución clínica de tu mascota mediante la información registrada?
+
+##### Gestión de citas veterinarias
+
+- ¿Te resultó sencillo consultar las citas veterinarias programadas para tu mascota?
+- ¿Qué te pareció la funcionalidad para agendar una nueva cita veterinaria?
+- ¿Pudiste identificar fácilmente las opciones para cancelar o reprogramar una cita?
+- ¿Consideras útil recibir recordatorios sobre las próximas citas veterinarias?
+- ¿Crees que estas funcionalidades te ayudarían a organizar mejor los controles médicos de tu mascota?
+
+##### Tratamiento y recordatorios de medicación
+
+- ¿Te resultó sencillo consultar los medicamentos y tratamientos registrados para tu mascota?
+- ¿Consideras útil recibir recordatorios sobre los horarios en los que debes administrar los medicamentos?
+- ¿Te pareció clara la información sobre las dosis, frecuencias y duración de los tratamientos?
+- ¿Qué te pareció poder registrar desde la aplicación cuando administras una dosis de medicamento?
+- ¿Consideras que estas funcionalidades te ayudarían a cumplir adecuadamente con el tratamiento de tu mascota?
+
+##### Planes de alimentación y nutrición
+
+- ¿Te resultó sencillo consultar el plan de alimentación de tu mascota?
+- ¿Consideras útil disponer de indicaciones sobre los alimentos, cantidades y frecuencias recomendadas?
+- ¿Te pareció clara la información presentada en el plan de alimentación?
+- ¿Qué te parecieron los recordatorios de alimentación según los horarios establecidos?
+- ¿Consideras que esta funcionalidad facilitaría el cumplimiento de las recomendaciones nutricionales indicadas por el veterinario?
+
+##### Constancia y gamificación
+
+- ¿Pudiste identificar fácilmente tu nivel de constancia dentro de la aplicación?
+- ¿Qué te pareció el sistema de niveles y reconocimientos, como Bronce, Plata y Oro?
+- ¿Consideras que recibir reconocimientos por cumplir con los cuidados de tu mascota te motivaría a mantener una rutina constante?
+- ¿Te resultó clara la información sobre tu progreso y las actividades que contribuyen a mejorar tu nivel?
+- ¿Qué mejorarías de esta funcionalidad para que resulte más motivadora?
+
+##### Valoración de experiencia
+
+- Del 1 al 10, ¿qué tan fácil te resultó utilizar VetPax desde tu celular?
+- Del 1 al 10, ¿qué tan útil te pareció la aplicación para el cuidado y seguimiento de tu mascota?
+- ¿Qué funcionalidad te pareció más valiosa?
+- ¿Qué funcionalidad consideras que necesita mejoras?
+- ¿Qué otra característica agregarías a la aplicación móvil?
+- ¿Recomendarías VetPax a otros propietarios de mascotas geriátricas o con enfermedades crónicas?
+
+---
+
+### Profesional veterinario o representante de clínica veterinaria
+
+##### Presentación del entrevistado
+
+- ¿Cuál es su nombre?
+- ¿Qué edad tiene?
+- ¿Cuál es su profesión o cargo dentro de la clínica veterinaria?
+- ¿Cuántos años de experiencia tiene en el sector veterinario?
+- ¿Qué tipo de pacientes atiende con mayor frecuencia?
+- ¿Cuántos pacientes geriátricos o con enfermedades crónicas atiende aproximadamente al mes?
+- ¿Qué herramientas utiliza actualmente para gestionar los historiales clínicos y las citas de sus pacientes?
+
+##### Comprensión y navegación de la plataforma
+
+- ¿Te resultó fácil comprender la propuesta de VetPax y su utilidad para el trabajo veterinario?
+- ¿Te pareció sencilla la navegación por las diferentes secciones de la aplicación web?
+- ¿Pudiste identificar fácilmente las funcionalidades disponibles para gestionar los pacientes?
+- ¿La información presentada en el panel principal fue clara y fácil de interpretar?
+- ¿Tuviste alguna dificultad para encontrar o utilizar alguna funcionalidad?
+- ¿Consideras que la organización de la plataforma facilita las actividades habituales de una clínica veterinaria?
+
+##### Gestión de pacientes e historiales clínicos
+
+- ¿Te resultó sencillo visualizar el listado de pacientes registrados en la plataforma?
+- ¿Consideras útil disponer de información centralizada sobre los pacientes de la clínica?
+- ¿Te pareció clara y organizada la información del perfil clínico de cada mascota?
+- ¿Qué te pareció poder consultar el historial clínico de un paciente antes o durante una consulta?
+- ¿Consideras útil visualizar la evolución clínica de las mascotas mediante sus registros anteriores?
+- ¿Crees que esta funcionalidad facilitaría la continuidad del seguimiento de pacientes geriátricos o con enfermedades crónicas?
+
+##### Registro de atenciones clínicas
+
+- ¿Te resultó sencillo registrar una nueva atención clínica desde la plataforma?
+- ¿Consideras que los campos disponibles permiten registrar adecuadamente los diagnósticos, observaciones e indicaciones veterinarias?
+- ¿Te pareció clara la organización de la información durante el registro de una atención?
+- ¿Consideras importante que las atenciones registradas queden asociadas al historial clínico de cada mascota?
+- ¿Crees que esta funcionalidad ayudaría a mantener un registro más organizado de las consultas veterinarias?
+
+##### Gestión de citas y agenda veterinaria
+
+- ¿Te resultó sencillo visualizar las citas programadas desde la agenda de la plataforma?
+- ¿Consideras que la información de las citas está organizada de manera clara?
+- ¿Te pareció fácil identificar el estado de las citas programadas?
+- ¿Qué te pareció poder gestionar y actualizar el estado de las citas desde la plataforma?
+- ¿Consideras que esta funcionalidad facilitaría la organización de las actividades diarias de la clínica?
+- ¿Qué mejorarías en la gestión de la agenda veterinaria?
+
+##### Gestión de la clínica
+
+- ¿Te resultó sencillo consultar la información general de la clínica desde la plataforma?
+- ¿Consideras útil disponer de una sección para gestionar los datos y horarios de atención de la clínica?
+- ¿Te pareció clara la organización de las opciones disponibles para administrar la información de la clínica?
+- ¿Qué otra funcionalidad considerarías necesaria para mejorar la gestión de una clínica veterinaria?
+
+##### Valoración de experiencia
+
+- Del 1 al 10, ¿qué tan fácil te resultó utilizar VetPax desde la aplicación web?
+- Del 1 al 10, ¿qué tan útil consideras que sería VetPax para gestionar y realizar el seguimiento de los pacientes de tu clínica?
+- ¿Qué funcionalidad te pareció más valiosa?
+- ¿Qué funcionalidad consideras que necesita mejoras?
+- ¿Qué otra característica agregarías a la plataforma web?
+- ¿Considerarías implementar VetPax como una herramienta de apoyo en tu clínica veterinaria?
+- ¿Recomendarías VetPax a otros profesionales o clínicas veterinarias?
 
 | Sesión | Segmento | Participante autorizado | Tareas ejecutadas | Resultado y observaciones | Video / minuto |
 |---|---|---|---|---|---|
