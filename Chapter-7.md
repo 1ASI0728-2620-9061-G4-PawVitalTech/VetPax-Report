@@ -808,14 +808,54 @@ Las entrevistas se estructuran con una introducción y consentimiento, exploraci
 
 Para cada sesión, la ficha de registro debe recoger la fecha, código o identificación autorizada del participante, segmento, edad y distrito si el participante consiente, duración, tareas, observaciones, dificultades, respuestas textuales autorizadas y enlace de video con su minuto de inicio. Se solicitará consentimiento antes de grabar o difundir testimonios.
 
-### 7.3.2. Registro de Entrevistas
+### 7.3.2. Registro de entrevistas
 
-**Estado de la evidencia recibida:** no se aportaron entrevistas de usuarios ni enlaces de grabación. No se consignan nombres, edades, puntuaciones o testimonios inexistentes. El siguiente formato se deja como instrumento de registro para las sesiones que se realicen:
+*Segmento Objetivo - Propietario de mascota geriátrica o con enfermedad crónica*
 
-| Sesión | Segmento | Participante autorizado | Tareas ejecutadas | Resultado y observaciones | Video / minuto |
-|---|---|---|---|---|---|
-| Por registrar | Propietarios | Sin registro recibido | Según protocolo de 7.3.1 | Sin resultados de sesión recibidos | Sin grabación recibida |
-| Por registrar | Veterinarios / clínicas | Sin registro recibido | Según protocolo de 7.3.1 | Sin resultados de sesión recibidos | Sin grabación recibida |
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #1</th></tr>
+  <tr><td>Nombre</td><td>Jocelyn</td></tr>
+  <tr><td>Apellidos</td><td>Almerco</td></tr>
+  <tr><td>Edad</td><td>23 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Propietaria de mascota geriatrica</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-jocelyn.png" alt="Entrevista - Jocelyn Almerco" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="-">-</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Jocelyn Almerco, de 23 años, propietaria de un perro de 11 años que presenta problemas de movilidad y cansancio al caminar, participa en la evaluación de VetPax para comprobar la utilidad y facilidad de uso de sus funcionalidades. Durante la presentación, se evalúa cómo la aplicación permite gestionar el historial clínico, organizar las citas veterinarias y llevar un mejor control de los tratamientos y medicamentos de su mascota. Asimismo, se revisan los planes de alimentación, los recordatorios y el sistema de constancia mediante niveles y reconocimientos. La entrevistada considera que la aplicación es sencilla de utilizar y destaca especialmente la utilidad de los recordatorios de medicamentos y el historial clínico, ya que le permitirían evitar olvidos y tener toda la información de su mascota organizada. También propone mejorar la personalización de las notificaciones, incorporar metas semanales y permitir registrar diariamente el estado de salud y la movilidad de su perro para facilitar el seguimiento veterinario. Finalmente, califica la facilidad de uso y utilidad de VetPax con un 9 sobre 10 y manifiesta que recomendaría la aplicación a otros propietarios de mascotas geriátricas o con enfermedades crónicas.</td></tr>
+</table>
+
+*Segmento Objetivo - Profesional veterinario o representante de clínica veterinaria*
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #1</th></tr>
+  <tr><td>Nombre</td><td>Luis</td></tr>
+  <tr><td>Apellidos</td><td>Becerra</td></tr>
+  <tr><td>Edad</td><td>34 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Medico veterinario</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-luis.png" alt="Entrevista - Luis Becerra" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="-">-</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Luis Becerra, de 34 años, médico veterinario con aproximadamente 8 años de experiencia profesional y encargado de la atención clínica de animales menores, participa en la evaluación de VetPax para comprobar su utilidad en la gestión de una clínica veterinaria. Durante la presentación, se evalúa cómo la plataforma permite centralizar la información de los pacientes, consultar sus historiales clínicos, registrar nuevas atenciones y organizar las citas veterinarias. Asimismo, se revisa la gestión de la información de la clínica y el seguimiento de pacientes geriátricos o con enfermedades crónicas, considerando que actualmente utiliza fichas físicas, archivos de Excel y WhatsApp para realizar estas actividades. El entrevistado destaca especialmente la utilidad del historial clínico para consultar los antecedentes y la evolución de las mascotas, aunque considera necesario incorporar información adicional como signos vitales, alergias y resultados de exámenes. También propone implementar recordatorios automáticos para las citas, un módulo de inventario de medicamentos y gráficos sobre la evolución clínica de los pacientes. Finalmente, califica la facilidad de uso de VetPax con un 8 sobre 10 y su utilidad con un 9 sobre 10, mostrando interés en implementarla inicialmente durante un periodo de prueba y recomendándola a otras clínicas veterinarias, especialmente aquellas que todavía utilizan registros físicos.</td></tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #2</th></tr>
+  <tr><td>Nombre</td><td>Victor</td></tr>
+  <tr><td>Apellidos</td><td>Ccopa</td></tr>
+  <tr><td>Edad</td><td>27 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Medico veterinario</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-victor.png" alt="Entrevista - Victor ccopa" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="-">-</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Victor Martin, de 27 años, médico veterinario con 5 años de experiencia profesional y encargado de la atención clínica y seguimiento de pacientes, participa en la evaluación de VetPax para comprobar su utilidad en la gestión de una clínica veterinaria. Durante la presentación, se evalúa cómo la plataforma permite centralizar la información de los pacientes, consultar sus historiales clínicos, registrar nuevas atenciones y organizar las citas veterinarias. Asimismo, se revisa la administración de la información de la clínica y el seguimiento de pacientes geriátricos o con enfermedades crónicas, considerando que actualmente utiliza registros físicos, archivos de Excel y WhatsApp para realizar estas actividades. El entrevistado destaca especialmente la gestión centralizada de los pacientes y sus historiales clínicos, ya que facilita la consulta de antecedentes y el seguimiento de su evolución. También propone incorporar recordatorios automáticos para las citas, opciones para reprogramar consultas, carga de resultados de laboratorio y reportes estadísticos de las atenciones. Finalmente, califica tanto la facilidad de uso como la utilidad de VetPax con un 9 sobre 10, considera que podría implementarla como herramienta de apoyo en su clínica y la recomendaría a otros profesionales veterinarios.</td></tr>
+</table>
+
 
 ### 7.3.3. Evaluaciones según heurísticas
 
