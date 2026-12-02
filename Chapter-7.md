@@ -30,6 +30,7 @@ Para implementar VetPax se han identificado las siguientes herramientas y depend
 | Gestión de código | Git y GitHub | Versionamiento, ramas y revisiones | https://github.com/ |
 | Gestión de trabajo | Jira Software, proyecto `VET` | Product Backlog y tablero de Sprint | https://www.atlassian.com/software/jira |
 | Infraestructura y publicación | Docker y Railway | Construcción de imagen y despliegue de API, Keycloak y bases de datos | https://railway.com/ |
+| Automatización de workflows | n8n y Google Sheets | Cuestionario de satisfacción posterior a una cita; automatización de recepción y registro de respuestas | https://docs.n8n.io/ |
 | Diseño y documentación | Figma, UXPressia, Miro, Structurizr | UX, análisis de usuarios y arquitectura | https://www.figma.com/ ; https://structurizr.com/ |
 
 El backend está separado en `VetPax.Domain` (entidades y reglas de negocio), `VetPax.Application` (casos de uso y handlers), `VetPax.Infrastructure` (persistencia y adaptadores), `VetPax.Api` (controladores y configuración HTTP) y `tests/VetPax.Tests` (pruebas). Los módulos observados incluyen `IdentityAccessManagement`, `ClinicManagement`, `PetClinicalCare`, `AppointmentManagement`, `MedicationTreatment`, `NutritionManagement` y `AdherenceGamification`.
@@ -118,7 +119,7 @@ En Keycloak se ha configurado el realm de VetPax, roles como `owner`, `veterinar
 
 ![Audience mapper de Keycloak](<./feature/Chapter-7/KeyCloak/Captura de pantalla 2026-10-23 135710.png>)
 
-**Enlaces de referencia:** Landing Page publicada: https://vetpax-landing-page.netlify.app/ ; Web Application publicada (visible en las capturas): https://vetpax-web-application.netlify.app/ ; documentación Swagger configurada: https://vetpax-api-production.up.railway.app/swagger/ . Se dispone de capturas de Railway y Keycloak, pero no de una ejecución autenticada documentada con request/response ni de un diagrama C4 de despliegue final dentro del material revisado. Las credenciales, client secrets y cadenas de conexión no deben publicarse en el informe.
+**Enlaces de referencia:** Landing Page publicada: https://vetpax-landing-page.netlify.app/ ; Web Application publicada (visible en las capturas): https://vetpax-web-application.netlify.app/ ; documentación Swagger configurada: https://vetpax-api-production.up.railway.app/swagger/ . En el corte de Sprint 1 se dispone de capturas de Railway y Keycloak; Sprint 2 incorpora pruebas locales autenticadas con request/response y evidencia de configuración adicional. El diagrama C4 de despliegue se desarrolla en el Capítulo IV. Las credenciales, client secrets y cadenas de conexión no deben publicarse en el informe.
 
 
 
@@ -345,7 +346,7 @@ La existencia de servicios con estado *Online* en Railway no prueba disponibilid
 
 ## 7.2. Solution Implementation
 
-**Alcance de esta entrega.** Se documenta únicamente **Sprint 1**, desde el **27 de octubre hasta el 13 de noviembre de 2026**. Su alcance en Jira está formado por **US15, US16, US19 y TS11 (10 Story Points)**, pertenecientes a EP06. Los avances de otros módulos se muestran solo como contexto técnico acumulado y no se atribuyen a estas cuatro historias sin evidencia de trazabilidad.
+**Alcance de esta entrega.** El capítulo presenta Sprint 1 y Sprint 2. El primero comprende US15, US16, US19 y TS11 (10 Story Points); el segundo desarrolla las capacidades restantes de los productos digitales, incluyendo integración clínica, citas, tratamientos, identidad, notificaciones, comunicación en tiempo real y refinamiento de la experiencia. Las evidencias se interpretan según su fecha, alcance y tipo.
 
 ### 7.2.1. Sprint 1
 
@@ -358,8 +359,8 @@ La reunión de planificación se realizó el **27 de octubre de 2026, a las 08:0
 | Campo | Información |
 |---|---|
 | Sprint # | Sprint 1 |
-| Sprint Start Date | 2026-10-27 |
-| Sprint End Date | 2026-11-13 |
+| Sprint Start Date | 2026-10-27 (planificación); Jira: 2026-10-26 |
+| Sprint End Date | 2026-11-13 (corte del informe); Jira: 2026-11-15 |
 | Planning Background Date | 2026-10-27 |
 | Time | 08:00 PM |
 | Location | Virtual – Discord |
@@ -793,126 +794,632 @@ El panel *Contributors* de Web Application identifica **24 commits de Valentino1
 
 **Colaboración y trazabilidad del Sprint 1.** Jira registra el compromiso funcional de cuatro historias y GitHub proporciona una historia de contribuciones, ramas y fusiones. Las capturas de Insights refuerzan la evidencia de trabajo colaborativo en la aplicación web y de integración técnica en el backend, sin demostrar por sí solas la implementación del formulario US16 o del endpoint TS11. La finalización administrativa de una historia, una actividad de commit y la aprobación de sus criterios de aceptación son tres evidencias diferentes, que se documentan por separado en este capítulo.
 
-# 7.3. Validation Interviews
+### 7.2.2. Sprint 2
 
-Para que VetPax se convierta en una solución útil para el cuidado y seguimiento de mascotas geriátricas o con enfermedades crónicas, es necesario validar su propuesta mediante entrevistas directas con los propietarios de mascotas y los profesionales veterinarios.
+La segunda iteración consolida la aplicación web para profesionales veterinarios y la aplicación móvil para propietarios de mascotas. Se incorporaron consultas del paciente bajo la identidad del veterinario, mejoras en la gestión de citas, sincronización de actualizaciones mediante WebSocket, configuración de Firebase Cloud Messaging y un workflow de n8n destinado a recoger satisfacción posterior a una cita. Las mejoras visuales se relacionan con la evaluación de experiencia de usuario de 7.3.3.
+
+#### 7.2.2.1. Sprint Planning 2
+
+La segunda iteración se orientó a completar e integrar las capacidades restantes del backlog y refinar los productos digitales. El alcance se documenta a partir del tablero «VetPax - Sprint 2» y de la evidencia disponible al 27 de noviembre; no se confunde este corte intermedio con el cierre definitivo.
+
+| Campo | Información |
+|---|---|
+| Sprint # | Sprint 2 |
+| Sprint Start / End Date | Cronograma de Jira: noviembre–diciembre de 2026; fechas exactas por confirmar |
+| Planning Background Date / Time / Location | No consta en las capturas |
+| Prepared By / Attendees | Equipo PawVital Tech; asistencia a la reunión no acreditada |
+| Sprint 1 Review Summary | Cuatro historias finalizadas administrativamente (10 SP); Landing Page publicada. |
+| Sprint 1 Retrospective Summary | Como línea de mejora se identifica la necesidad de integrar los productos y comprobar criterios de aceptación mediante evidencias ejecutables. |
+| Sprint 2 Goal | Consolidar los flujos clínicos y de cuidado, citas, identidad e integraciones de Web y Mobile. |
+| Sprint 2 Goal Metric | Verificar los flujos implementados y el avance del tablero de 24 actividades, con pruebas de acceso y sincronización. |
+| Sprint 2 Velocity / Sum of Story Points | Sin estimación definitiva verificable; el backlog previo mostraba 102 SP estimados y TS06 sin estimación. |
+
+El tablero presenta 0 actividades por hacer, 12 en curso, 5 en revisión y 7 finalizadas: 24 en total. El cronograma evidencia la distribución de las épicas y de las iteraciones. Las fechas del Sprint 1 que aparecen en Jira (26 de octubre–15 de noviembre) se distinguen del corte histórico documentado en la primera entrega.
+
+El backlog previo permite identificar las actividades que el equipo debía distribuir en la segunda iteración.
+
+![Figura 7.S2.J01. Backlog previo con 24 actividades pendientes de incorporación](<./feature/Chapter-7/Sprint2/Jira/1.png>)
+
+*Figura 7.S2.J01. Backlog previo con 24 actividades pendientes de incorporación.*
+
+La revisión del primer sprint toma como referencia el tablero con las cuatro historias administrativamente finalizadas.
+
+![Figura 7.S2.J02. Sprint 1 con sus cuatro historias finalizadas](<./feature/Chapter-7/Sprint2/Jira/2.png>)
+
+*Figura 7.S2.J02. Sprint 1 con sus cuatro historias finalizadas.*
+
+El cronograma de Jira permite relacionar las épicas y las iteraciones con la planificación del producto.
+
+![Figura 7.S2.J05. Cronograma de épicas y sprints](<./feature/Chapter-7/Sprint2/Jira/5.png>)
+
+*Figura 7.S2.J05. Cronograma de épicas y sprints.*
+
+#### 7.2.2.2. Sprint Backlog 2
+
+El equipo trasladó las actividades restantes al Sprint 2 y las distribuyó entre los integrantes. La tabla registra las historias legibles en las capturas de Jira. Se conservan los estados del corte del 27 de noviembre y no se asignan horas ni estados finales que no aparezcan en el tablero. Las iniciales EA, HD, AV y RV identifican a Esteban Alvarez, Henry Diaz, Adrian Valerio y Rafael Dominguez, respectivamente.
+
+| Jira ID | User / Technical Story | SP | Assigned To | Status | Work-item / actividad de revisión |
+|---|---|---:|---|---|---|
+| [VET-20](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-20) | US06 – Gestionar agenda de citas | 3 | EA | En revisión | Integrar agenda y visualizar estados |
+| [VET-22](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-22) | TS03 – API para gestión de citas | 5 | EA | En revisión | Revisar operaciones y permisos de citas |
+| [VET-23](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-23) | TS04 – Servicio de programación de recordatorios | 5 | EA | En revisión | Revisar programación y entrega |
+| [VET-33](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-33) | TS06 – Integración con Firebase Cloud Messaging | — | EA | En curso | Configurar proveedor y clientes |
+| [VET-28](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-28) | US08 – Registrar plan de alimentación | 3 | HD | En curso | Registrar indicaciones nutricionales |
+| [VET-29](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-29) | US24 – Consultar plan de alimentación | 3 | AV | En curso | Consultar plan vigente |
+| [VET-30](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-30) | US09 – Recibir recordatorios de alimentación | 3 | AV | En curso | Integrar recordatorios |
+| [VET-32](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-32) | TS07 – API para planes de alimentación | 5 | AV | En curso | Exponer consultas y planes |
+| [VET-34](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-34) | US10 – Visualizar listado de pacientes | 5 | EA | En revisión | Consultar pacientes de clínica |
+| [VET-35](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-35) | US11 – Consultar evolución clínica | 5 | EA | En revisión | Mostrar indicadores y evolución |
+| [VET-37](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-37) | TS08 – API para pacientes y evolución clínica | 5 | AV | En curso | Integrar consultas veterinarias |
+| [VET-39](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-39) | TS13 – Difusión de actualizaciones en tiempo real mediante WebSockets | 5 | AV | En curso | Verificar recepción de eventos |
+| [VET-49](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-49) | US22 – Recuperar acceso a la cuenta | 3 | RV | En curso | Revisar flujo de identidad |
+| [VET-36](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-36) | US12 – Gestionar perfil de la clínica | 3 | EA | En curso | Consultar y administrar perfil |
+| [VET-31](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-31) | TS05 – API para tratamientos de medicación | 5 | EA | Finalizado | Integrar contratos de tratamiento |
+| [VET-50](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-50) | TS12 – Integración de autenticación y autorización mediante Keycloak | 5 | AV | Finalizado | Verificar identificación y roles |
+| [VET-38](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-38) | TS09 – API para información de clínica | 3 | HD | Finalizado | Integrar información institucional |
+| [VET-51](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-51) | TS14 – Implementación de arquitectura hexagonal | 5 | RV | Finalizado | Mantener separación de capas |
+| [VET-24](https://upc-arquitectura-grupo1.atlassian.net/browse/VET-24) | TS15 – Integración de citas con calendario externo | 5 | RV | Finalizado | Verificar integración de calendario |
+
+La captura del tablero acredita 24 actividades, mientras que 19 se pueden identificar individualmente en las imágenes disponibles. Los work-items de la última columna son una descomposición descriptiva, no subtareas Jira ni estimaciones de horas registradas. La distribución completa y el estado al cierre deben contrastarse en Jira.
+
+El tablero agrupado por estado permite observar el avance de las actividades de Sprint 2 en el corte registrado.
+
+![Figura 7.S2.J03. Tablero Sprint 2: 12 en curso, 5 en revisión y 7 finalizadas](<./feature/Chapter-7/Sprint2/Jira/3.png>)
+
+*Figura 7.S2.J03. Tablero Sprint 2: 12 en curso, 5 en revisión y 7 finalizadas.*
+
+El listado de Jira complementa el tablero con los identificadores, responsables y estimaciones de las historias visibles.
+
+![Figura 7.S2.J04. Lista de historias, responsables, estimaciones y estados](<./feature/Chapter-7/Sprint2/Jira/4.png>)
+
+*Figura 7.S2.J04. Lista de historias, responsables, estimaciones y estados.*
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+Los cambios del backend posteriores al cierre de Sprint 1 se encuentran en las ramas de trabajo e integración y posteriormente en `main`. Se documentan los **commits funcionales**, separándolos de los commits de combinación de ramas, porque una integración no constituye una funcionalidad adicional. Las fechas de la siguiente tabla corresponden a **hora de Lima (UTC−05:00)**, a partir de la fecha registrada por GitHub.
+
+| Repository | Commit ID | Commit Message | Fecha (Lima) | Evidencia de desarrollo |
+|---|---|---|---|---|
+| VetPax-Backend | [`ecf86233d6`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/ecf86233d62bd4ccb2699f77ae31900715239cd9) | `feat(clinical-history): implement GetVeterinarianClinicalHistory functionality and add related tests` | 15/11/2026 | Controlador y handler para consulta del historial por veterinario, con comprobación clínica |
+| VetPax-Backend | [`f55053b888`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/f55053b888a16525dfb8c8ec11041495f70cefb5) | `feat(clinical-management): add handlers and controllers for clinic feeding and medication plans` | 15/11/2026 | Consultas del paciente, medicación y alimentación desde la clínica |
+| VetPax-Backend | [`8a99d73566`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/8a99d73566c9614d4058726286ae4c680c3cc5ba) | `feat(appointment-management): enhance RescheduleAppointmentHandler with user role validation and authorization checks` | 25/11/2026 | Validación de roles y autorización al reprogramar |
+| VetPax-Backend | [`b646c78910`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/b646c789107852aa7bc4e803f0939f3b75d97c4b) | `feat(appointment-management): implement role-based access for scheduling and canceling appointments` | 26/11/2026 | Reglas de acceso en controller, servicio de aplicación, puertos y pruebas |
+| VetPax-Backend | [`0abaff8d0f`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/0abaff8d0f89fb4c01950cbeeedc41f3c351c72d) | `feat(pet-management): add optional metadata fields to Pet entity and related models` | 26/11/2026 | Ampliación de DTO, agregado Pet, adaptadores de consulta y migración de persistencia |
+
+**Integración del código.** Los cambios anteriores se relacionan con los pull requests [#21](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/21), [#23](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/23), [#25](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/25), [#27](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/27) y [#29](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/29), respectivamente. El [PR #30](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/30) integra `develop` hacia `main`. El estado de integración se sustenta en los commits de GitHub; no significa por sí solo que la versión se haya validado en el entorno productivo de Railway.
+
+El cambio de acceso clínico distingue la consulta del profesional del flujo del propietario. En el primer caso, el controller obtiene el usuario autenticado y el handler exige una autorización contextual mediante `IClinicalAuthorizationPort`; en el segundo se aplican las reglas de titularidad del propietario. Para los datos clínicos, la consulta del veterinario filtra las atenciones pertenecientes a la clínica autorizada.
+
+**Cambios complementarios hasta el 2 de diciembre de 2026.** Se revisaron los historiales de los repositorios integrados en `main`. La rama indicada identifica una referencia que contiene el cambio, no necesariamente la rama original. Las fechas siguientes se expresan en UTC; los merges se distinguen de los cambios funcionales.
+
+| Repository | Branch | Commit ID | Commit Message | Commit Message Body | Committed on (UTC) |
+|---|---|---|---|---|---|
+| VetPax-Backend | `main` | [7eff1aec6d](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/7eff1aec6d63da3be59f4b84b5f3e82da99566e5) | feat(realtime): update WebSocket event publishing for appointments and clinical records | — | 2026-11-28 |
+| VetPax-Backend | `main` | [45cae2b173](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/45cae2b17345da09452ad2763283d2f1c24a761b) | feat(appointment-management): implement GetMyAppointments feature for owners | — | 2026-11-28 |
+| VetPax-Backend | `main` | [5b455833f5](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/5b455833f5c3e6550708087f3bbdb10efa5e3acc) | feat: integrate Firebase push notifications and improve reminder reliability | — | 2026-11-28 |
+| VetPax-Backend | `main` | [55c407a8c1](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/55c407a8c1870a610932b571639bf87eea593f4c) | feat(appointment-management): prevent pet appointment conflicts by adding pending slot validation | — | 2026-12-01 |
+| VetPax-Backend | `main` | [55a02e1b9c](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/55a02e1b9cd8e9a46cfe7255214298e8d986b8cc) | feat(realtime): simplify veterinarian role validation in WebSocket connection | — | 2026-12-02 |
+| VetPax-Backend | `main` | [3c82132f3e](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/3c82132f3eebc41b09df27bb16ac51e446cfcc8d) | feat(appointment-management): add pet ownership validation for appointment access | — | 2026-12-02 |
+| VetPax-Backend | `main` | [2400d78207](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/commit/2400d78207818e0333d47ef5b6d8777dd665ec13) | Merge pull request #44 from develop | Develop | 2026-12-02 |
+| VetPax-Web_Application | `main` | [5d417f1f33](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/5d417f1f33ea1911e9231456ec790c51d07a3bc3) | feat: synchronize web updates with WebSocket | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [79e89a8579](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/79e89a85790f3198c67e9614903512bebff0ea97) | feat: redesign patients list with age, geriatric filter and tutor data | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [1faa551b33](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/1faa551b335a1d7743666808e4ae8014b15b41f6) | feat: redesign patient detail with tabs and next appointment | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [6439f5e8b6](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/6439f5e8b6c5e3907063b1019136eee9b84c16e5) | feat: redesign attention form and link it to an existing appointment | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [ff75473399](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/ff75473399d5fd35c6f78ad79617b70cf82a2e8d) | feat: redesign agenda with status colors, merged slots and cancelled toggle | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [f25ed2dda2](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/f25ed2dda291812e86b00ed673eadd2c76424477) | feat: add schedule appointment page with multiple slot selection | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [e502a52424](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/e502a524242a48b337a50b30ed11948303b98ffe) | feat: manage multiple clinics with weekly schedule editor and veterinarians | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [724074f03b](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/724074f03b1f578512e8983c0ac04258a4e4a72b) | style: add clinical care styles and redesign feeding plan page | — | 2026-11-27 |
+| VetPax-Web_Application | `main` | [ef02bb2ba7](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/commit/ef02bb2ba795ad884aecbb288bfa5fdc35fdc2f3) | Merge pull request #2 from develop | Develop | 2026-12-02 |
+| VetPax-Mobile_Application | `main` | [62cd8d21f0](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/62cd8d21f009422fe6000890aa3041b251cc06dd) | test: add ApiClient unit tests | — | 2026-11-25 |
+| VetPax-Mobile_Application | `main` | [ed201f0a3e](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/ed201f0a3e5e12565cd749a8a1d2a2e064a747eb) | fix: validate active care plans and clinic booking | — | 2026-11-27 |
+| VetPax-Mobile_Application | `main` | [39cd6074c6](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/39cd6074c6cac5e60b2098f0cd27ab424396ac40) | feat: synchronize owner appointments over websocket | — | 2026-11-28 |
+| VetPax-Mobile_Application | `main` | [b169c5d638](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/b169c5d638d4db320d5cecb913ca70f3f9d396fc) | fix: synchronize owner mobile views | — | 2026-11-30 |
+| VetPax-Mobile_Application | `main` | [e0998e6420](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/e0998e642046fc3a49b3210e12033a219bb25451) | style: standardize mobile typography | — | 2026-11-30 |
+| VetPax-Mobile_Application | `main` | [5a03120758](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/5a031207582197e46b580e4f467f6638be1b8a91) | fix: polish owner mobile experience | — | 2026-12-01 |
+| VetPax-Mobile_Application | `main` | [ced9a88fd1](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/ced9a88fd1b437e609b75afb764ffd794781928f) | Merge pull request #1 from develop | Develop | 2026-12-02 |
+| VetPax-Landing_Page | `main` | [78f2d35a5a](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Landing_Page/commit/78f2d35a5a59e04370043c6212ba13a74f20b55a) | feat: update VetPax landing page with improved structure and accessibility features | — | 2026-11-27 |
+| VetPax-Landing_Page | `main` | [2a541ea183](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Landing_Page/commit/2a541ea1831055f4daf0adcdc339e7c2bf1dddfb) | feat: enhance video section on VetPax landing page with embedded demonstration | — | 2026-12-02 |
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+Se documenta una prueba de integración manual del mecanismo de actualizaciones en tiempo real (TS13). En el entorno local `https://localhost:7175`, Swagger permite comprobar la identidad del usuario mediante `GET /api/v1/auth/me`. Dos conexiones WebSocket autenticadas se mantienen abiertas en Postman para comparar la difusión de un evento de cita. La creación mediante `POST /api/v1/appointments` devuelve `201 Created` y se observa un mensaje `appointment.updated` en la conexión Veterinario 1; la conexión Veterinario 2 permanece conectada sin mostrar ese mensaje en el instante capturado. La prueba aporta evidencia puntual del filtrado de destinatarios, no una garantía exhaustiva ni una medición de latencia de QAS02.
+
+| Caso | Operación | Resultado observado |
+|---|---|---|
+| S2-WS-01 | GET `/api/v1/auth/me` con identidades de propietario y veterinarios | HTTP 200; roles `owner` y `veterinarian` |
+| S2-WS-02 | Abrir dos conexiones `wss://localhost:7175/ws/updates` | Conexiones activas en Postman |
+| S2-WS-03 | POST `/api/v1/appointments` | HTTP 201 y datos de cita creada |
+| S2-WS-04 | Comparar conexiones tras el registro | Veterinario 1 muestra `appointment.updated`; Veterinario 2 no muestra evento en la captura |
+| S2-FCM-01 | Configuración de Firebase | API FCM v1 habilitada; no se adjunta recepción de una notificación push |
+| S2-N8N-01 | Prueba del flujo de encuesta | Capturas del workflow, mapeo y salida de prueba; no se acredita una ejecución desde la aplicación móvil completa |
+
+**Pruebas automatizadas.** El backend conserva los escenarios BDD y pruebas unitarias e integración descritos en Sprint 1; los commits de actualización de autorización incluyen cambios en `AppointmentManagement.feature`, `ScheduleAppointmentHandlerTests.cs`, `MedicationTreatmentApi.feature` y `AppointmentReminderProcessorTests.cs`. Mobile incorpora pruebas unitarias de ApiClient en el commit [62cd8d21f0](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/commit/62cd8d21f009422fe6000890aa3041b251cc06dd). No se dispone de un nuevo reporte de ejecución automatizada con totales finales, por lo que no se extrapolan los resultados del Sprint 1. Los escenarios de acceso 403, revocación, concurrencia y sustitución de adaptadores QAS15 continúan siendo verificaciones diferenciadas de la prueba WebSocket.
+
+Se consulta `GET /api/v1/auth/me` con la sesión del propietario para comprobar la identidad que recibe la API.
+
+![Figura 7.S2.WEBSOCKET01. Identificación del propietario en Swagger](<./feature/Chapter-7/Sprint2/WebSocket/1 (1).png>)
+
+*Figura 7.S2.WEBSOCKET01. Identificación del propietario en Swagger.*
+
+Se repite la consulta con el primer veterinario para comprobar su identidad antes de establecer el canal de actualizaciones.
+
+![Figura 7.S2.WEBSOCKET02. Consulta de identidad del primer veterinario: HTTP 200](<./feature/Chapter-7/Sprint2/WebSocket/1 (2).png>)
+
+*Figura 7.S2.WEBSOCKET02. Consulta de identidad del primer veterinario: HTTP 200.*
+
+Se identifica al segundo veterinario mediante la misma operación HTTP, preparando la comparación entre destinatarios.
+
+![Figura 7.S2.WEBSOCKET03. Consulta de identidad del segundo veterinario: HTTP 200](<./feature/Chapter-7/Sprint2/WebSocket/1 (3).png>)
+
+*Figura 7.S2.WEBSOCKET03. Consulta de identidad del segundo veterinario: HTTP 200.*
+
+Se abre en Postman una conexión WebSocket autenticada para el primer veterinario, que permanecerá a la espera de eventos.
+
+![Figura 7.S2.WEBSOCKET05. Conexión WebSocket del veterinario 1](<./feature/Chapter-7/Sprint2/WebSocket/1 (5).png>)
+
+*Figura 7.S2.WEBSOCKET05. Conexión WebSocket del veterinario 1.*
+
+Se establece una segunda conexión independiente para observar si la actualización se distribuye al usuario correspondiente.
+
+![Figura 7.S2.WEBSOCKET06. Conexión WebSocket del veterinario 2](<./feature/Chapter-7/Sprint2/WebSocket/1 (6).png>)
+
+*Figura 7.S2.WEBSOCKET06. Conexión WebSocket del veterinario 2.*
+
+Desde Swagger se prepara la solicitud de creación de una cita, que servirá como estímulo de la prueba de sincronización.
+
+![Figura 7.S2.WEBSOCKET07. Solicitud de registro de cita en Swagger](<./feature/Chapter-7/Sprint2/WebSocket/1 (7).png>)
+
+*Figura 7.S2.WEBSOCKET07. Solicitud de registro de cita en Swagger.*
+
+La API responde con `201 Created`, confirmando el registro de la cita en esta ejecución local.
+
+![Figura 7.S2.WEBSOCKET08. Respuesta HTTP 201 Created](<./feature/Chapter-7/Sprint2/WebSocket/1 (8).png>)
+
+*Figura 7.S2.WEBSOCKET08. Respuesta HTTP 201 Created.*
+
+El primer cliente recibe el evento `appointment.updated`, que permite detectar el cambio y consultar el estado actualizado de la agenda.
+
+![Figura 7.S2.WEBSOCKET09. Recepción de appointment.updated en Veterinario 1](<./feature/Chapter-7/Sprint2/WebSocket/1 (9).png>)
+
+*Figura 7.S2.WEBSOCKET09. Recepción de appointment.updated en Veterinario 1.*
+
+La segunda conexión permanece abierta sin mostrar el evento en la captura, lo que permite contrastar el filtrado observado de destinatarios.
+
+![Figura 7.S2.WEBSOCKET10. Conexión de Veterinario 2 sin mensaje de actualización visible](<./feature/Chapter-7/Sprint2/WebSocket/1 (10).png>)
+
+*Figura 7.S2.WEBSOCKET10. Conexión de Veterinario 2 sin mensaje de actualización visible.*
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+**Web Application.** La interfaz veterinaria se reorganizó en torno a un espacio de trabajo con navegación lateral, panel de citas y pacientes, ficha del paciente con pestañas, agenda y datos de la clínica. La evidencia se vincula con US03, US06, US08, US10, US11, US12 y las historias técnicas de soporte. Los datos de las pantallas permiten observar el recorrido, sin atribuir a una captura aislada todos los criterios de aceptación de cada historia.
+
+Se presenta el panel inicial del profesional veterinario, con acceso a la información relevante para sus próximos controles.
+
+![Figura 7.S2.WEB01. Panel de inicio veterinario y próximos controles](<./feature/Chapter-7/Sprint2/Web/1 (1).png>)
+
+*Figura 7.S2.WEB01. Panel de inicio veterinario y próximos controles.*
+
+El resumen de actividad reúne las citas y los pacientes para facilitar la consulta de las tareas del día.
+
+![Figura 7.S2.WEB02. Panel de inicio con resumen de citas y pacientes](<./feature/Chapter-7/Sprint2/Web/1 (2).png>)
+
+*Figura 7.S2.WEB02. Panel de inicio con resumen de citas y pacientes.*
+
+El listado de pacientes incorpora indicadores y controles de filtrado que permiten localizar las mascotas de la clínica.
+
+![Figura 7.S2.WEB03. Listado de pacientes con indicadores y filtros](<./feature/Chapter-7/Sprint2/Web/1 (3).png>)
+
+*Figura 7.S2.WEB03. Listado de pacientes con indicadores y filtros.*
+
+Se aplica un filtro al listado para reducir los resultados y facilitar la selección del paciente.
+
+![Figura 7.S2.WEB04. Listado filtrado de pacientes](<./feature/Chapter-7/Sprint2/Web/1 (4).png>)
+
+*Figura 7.S2.WEB04. Listado filtrado de pacientes.*
+
+Al seleccionar un paciente se accede a su ficha, que reúne los datos generales necesarios para orientar la atención.
+
+![Figura 7.S2.WEB05. Ficha del paciente y datos generales](<./feature/Chapter-7/Sprint2/Web/1 (5).png>)
+
+*Figura 7.S2.WEB05. Ficha del paciente y datos generales.*
+
+La sección de historial organiza las atenciones del paciente y permite consultar la información de su próxima cita.
+
+![Figura 7.S2.WEB06. Historial clínico y próxima cita](<./feature/Chapter-7/Sprint2/Web/1 (6).png>)
+
+*Figura 7.S2.WEB06. Historial clínico y próxima cita.*
+
+La vista de evolución presenta los indicadores clínicos mediante una representación gráfica que facilita su lectura longitudinal.
+
+![Figura 7.S2.WEB07. Evolución clínica con indicadores y gráfico](<./feature/Chapter-7/Sprint2/Web/1 (7).png>)
+
+*Figura 7.S2.WEB07. Evolución clínica con indicadores y gráfico.*
+
+El profesional puede consultar los tratamientos de medicación asociados con el paciente desde su ficha.
+
+![Figura 7.S2.WEB08. Tratamientos de medicación del paciente](<./feature/Chapter-7/Sprint2/Web/1 (8).png>)
+
+*Figura 7.S2.WEB08. Tratamientos de medicación del paciente.*
+
+La sección nutricional presenta las indicaciones del plan de alimentación para apoyar la continuidad del cuidado.
+
+![Figura 7.S2.WEB09. Plan de alimentación e indicaciones](<./feature/Chapter-7/Sprint2/Web/1 (9).png>)
+
+*Figura 7.S2.WEB09. Plan de alimentación e indicaciones.*
+
+Desde la ficha del paciente se abre el formulario de cita, reduciendo los pasos de navegación hasta el agendamiento.
+
+![Figura 7.S2.WEB10. Formulario de cita desde ficha del paciente](<./feature/Chapter-7/Sprint2/Web/1 (10).png>)
+
+*Figura 7.S2.WEB10. Formulario de cita desde ficha del paciente.*
+
+El formulario de atención permite al veterinario introducir la información clínica correspondiente a la consulta.
+
+![Figura 7.S2.WEB11. Formulario para registrar atención médica](<./feature/Chapter-7/Sprint2/Web/1 (11).png>)
+
+*Figura 7.S2.WEB11. Formulario para registrar atención médica.*
+
+La agenda representa las citas mediante un calendario para facilitar la organización de horarios.
+
+![Figura 7.S2.WEB12. Agenda en formato calendario](<./feature/Chapter-7/Sprint2/Web/1 (12).png>)
+
+*Figura 7.S2.WEB12. Agenda en formato calendario.*
+
+La vista alternativa del calendario complementa la consulta temporal de las citas programadas.
+
+![Figura 7.S2.WEB13. Vista alternativa de calendario](<./feature/Chapter-7/Sprint2/Web/1 (13).png>)
+
+*Figura 7.S2.WEB13. Vista alternativa de calendario.*
+
+Desde la agenda se accede al formulario para registrar una nueva cita veterinaria.
+
+![Figura 7.S2.WEB14. Formulario de nueva cita desde agenda](<./feature/Chapter-7/Sprint2/Web/1 (14).png>)
+
+*Figura 7.S2.WEB14. Formulario de nueva cita desde agenda.*
+
+La vista de listado ofrece una forma complementaria de revisar las citas y su información.
+
+![Figura 7.S2.WEB15. Agenda en formato listado](<./feature/Chapter-7/Sprint2/Web/1 (15).png>)
+
+*Figura 7.S2.WEB15. Agenda en formato listado.*
+
+El perfil de clínica agrupa sus datos institucionales, horarios de atención y profesionales.
+
+![Figura 7.S2.WEB16. Perfil de clínica, horarios y profesionales](<./feature/Chapter-7/Sprint2/Web/1 (16).png>)
+
+*Figura 7.S2.WEB16. Perfil de clínica, horarios y profesionales.*
+
+**Mobile Application.** La aplicación para propietarios integra el acceso a Keycloak y presenta un inicio con selector de mascotas, cuidados, citas y constancia. El flujo de registro muestra un nuevo perfil en el listado; la agenda permite seleccionar clínica, veterinario, fecha y horario. La consulta de cuidados y la pantalla de perfil utilizan el diseño actualizado. Estas pantallas se relacionan con US01, US04, US05, US08, US09, US21 y US24.
+
+La aplicación móvil presenta la opción de iniciar sesión mediante el proveedor de identidad Keycloak.
+
+![Figura 7.S2.MOBILE01. Inicio de sesión con Keycloak](<./feature/Chapter-7/Sprint2/Mobile/1.jpeg>)
+
+*Figura 7.S2.MOBILE01. Inicio de sesión con Keycloak.*
+
+El formulario del proveedor de identidad recibe las credenciales sin delegar su gestión al módulo clínico de VetPax.
+
+![Figura 7.S2.MOBILE02. Formulario de autenticación del proveedor de identidad](<./feature/Chapter-7/Sprint2/Mobile/2.jpeg>)
+
+*Figura 7.S2.MOBILE02. Formulario de autenticación del proveedor de identidad.*
+
+El inicio del propietario reúne la próxima cita y el progreso de constancia para facilitar el seguimiento de su mascota.
+
+![Figura 7.S2.MOBILE03. Inicio del propietario con próxima cita y constancia](<./feature/Chapter-7/Sprint2/Mobile/3.jpeg>)
+
+*Figura 7.S2.MOBILE03. Inicio del propietario con próxima cita y constancia.*
+
+El selector permite cambiar la mascota cuyo cuidado se desea consultar.
+
+![Figura 7.S2.MOBILE04. Selector de mascotas](<./feature/Chapter-7/Sprint2/Mobile/4.jpeg>)
+
+*Figura 7.S2.MOBILE04. Selector de mascotas.*
+
+La pantalla de inicio muestra los cuidados correspondientes a la mascota seleccionada.
+
+![Figura 7.S2.MOBILE05. Inicio con cuidado activo de la mascota seleccionada](<./feature/Chapter-7/Sprint2/Mobile/5.jpeg>)
+
+*Figura 7.S2.MOBILE05. Inicio con cuidado activo de la mascota seleccionada.*
+
+El listado permite consultar los perfiles de las mascotas registradas en la cuenta del propietario.
+
+![Figura 7.S2.MOBILE06. Listado de mascotas registradas](<./feature/Chapter-7/Sprint2/Mobile/6.jpeg>)
+
+*Figura 7.S2.MOBILE06. Listado de mascotas registradas.*
+
+Se continúa la consulta del listado para acceder a los perfiles disponibles.
+
+![Figura 7.S2.MOBILE07. Continuación del listado de mascotas](<./feature/Chapter-7/Sprint2/Mobile/7.jpeg>)
+
+*Figura 7.S2.MOBILE07. Continuación del listado de mascotas.*
+
+El formulario reúne los datos necesarios para registrar una nueva mascota.
+
+![Figura 7.S2.MOBILE08. Formulario de registro de mascota](<./feature/Chapter-7/Sprint2/Mobile/8.jpeg>)
+
+*Figura 7.S2.MOBILE08. Formulario de registro de mascota.*
+
+Se muestran los campos completados antes de confirmar el registro del perfil.
+
+![Figura 7.S2.MOBILE09. Formulario completado con datos de la mascota](<./feature/Chapter-7/Sprint2/Mobile/9.jpeg>)
+
+*Figura 7.S2.MOBILE09. Formulario completado con datos de la mascota.*
+
+El nuevo perfil aparece en el listado, como evidencia visual del recorrido de registro.
+
+![Figura 7.S2.MOBILE10. Listado con el nuevo perfil registrado](<./feature/Chapter-7/Sprint2/Mobile/10.jpeg>)
+
+*Figura 7.S2.MOBILE10. Listado con el nuevo perfil registrado.*
+
+La sección de citas permite al propietario consultar sus reservas programadas.
+
+![Figura 7.S2.MOBILE11. Listado de citas programadas](<./feature/Chapter-7/Sprint2/Mobile/11.jpeg>)
+
+*Figura 7.S2.MOBILE11. Listado de citas programadas.*
+
+Se abre el formulario de agendamiento para iniciar la selección de los datos de la consulta.
+
+![Figura 7.S2.MOBILE12. Formulario de agendamiento antes de completar campos](<./feature/Chapter-7/Sprint2/Mobile/12.jpeg>)
+
+*Figura 7.S2.MOBILE12. Formulario de agendamiento antes de completar campos.*
+
+El propietario selecciona mascota, clínica y profesional, y consulta la disponibilidad para su cita.
+
+![Figura 7.S2.MOBILE13. Selección de paciente, clínica, veterinario y disponibilidad](<./feature/Chapter-7/Sprint2/Mobile/13.jpeg>)
+
+*Figura 7.S2.MOBILE13. Selección de paciente, clínica, veterinario y disponibilidad.*
+
+Se completa la selección del horario y se registran el motivo y las observaciones de la consulta.
+
+![Figura 7.S2.MOBILE14. Selección de horario, motivo y observación](<./feature/Chapter-7/Sprint2/Mobile/14.jpeg>)
+
+*Figura 7.S2.MOBILE14. Selección de horario, motivo y observación.*
+
+El detalle de la cita reúne los datos de la reserva y las acciones de gestión disponibles.
+
+![Figura 7.S2.MOBILE15. Detalle de cita programada y acciones de gestión](<./feature/Chapter-7/Sprint2/Mobile/15.jpeg>)
+
+*Figura 7.S2.MOBILE15. Detalle de cita programada y acciones de gestión.*
+
+El directorio facilita la consulta de las clínicas veterinarias disponibles en la aplicación.
+
+![Figura 7.S2.MOBILE16. Directorio de clínicas veterinarias](<./feature/Chapter-7/Sprint2/Mobile/16.jpeg>)
+
+*Figura 7.S2.MOBILE16. Directorio de clínicas veterinarias.*
+
+El apartado de alimentación presenta el plan vigente y la opción de gestionar recordatorios.
+
+![Figura 7.S2.MOBILE17. Consulta del plan alimentario y opción de recordatorios](<./feature/Chapter-7/Sprint2/Mobile/17.jpeg>)
+
+*Figura 7.S2.MOBILE17. Consulta del plan alimentario y opción de recordatorios.*
+
+El perfil del propietario utiliza la organización visual actualizada, con sus datos y opciones de cuenta.
+
+![Figura 7.S2.MOBILE18. Perfil actualizado del propietario](<./feature/Chapter-7/Sprint2/Mobile/18.jpeg>)
+
+*Figura 7.S2.MOBILE18. Perfil actualizado del propietario.*
+
+**Automatización mediante n8n: encuesta de satisfacción posterior a la cita.** La aplicación contempla el acceso del propietario al cuestionario al terminar una cita. El workflow `VetPax – Satisfaction Survey` contiene un nodo de formulario de satisfacción y un nodo Google Sheets de tipo `Append Row`. El primero recoge la valoración de la atención y el segundo mapea los datos a la hoja «VetPax - Encuestas de satisfacción». Las capturas muestran la construcción asistida del workflow, la selección de credenciales, el mapeo de campos y el estado publicado. La integración es complementaria al dominio de citas: la encuesta no cambia el estado clínico de una cita ni sustituye las reglas de autorización de VetPax. El formulario mostrado en el editor y las pruebas de nodos no acreditan por sí solos el disparo automático desde Mobile ni la escritura de todas las respuestas reales.
+
+El registro de satisfacción facilita identificar oportunidades de mejora del servicio. La separación del workflow permite ajustar preguntas y procesamiento sin modificar las reglas clínicas; el tratamiento de los datos debe limitarse a los campos necesarios, con acceso restringido a la hoja de respuestas.
+
+Se inicia la construcción del workflow en n8n para automatizar la recopilación de opiniones después de una cita veterinaria.
+
+![Figura 7.S2.N8N01. Inicio de la construcción del workflow de automatización](<./feature/Chapter-7/Sprint2/n8n/1 (1).png>)
+
+*Figura 7.S2.N8N01. Inicio de la construcción del workflow de automatización.*
+
+Se organiza el proceso en dos nodos: el formulario recibe las respuestas y Google Sheets las registra para su revisión posterior.
+
+![Figura 7.S2.N8N02. Diseño de los nodos Encuesta de satisfacción y Guardar respuesta en Google Sheets](<./feature/Chapter-7/Sprint2/n8n/1 (2).png>)
+
+*Figura 7.S2.N8N02. Diseño de los nodos Encuesta de satisfacción y Guardar respuesta en Google Sheets.*
+
+Se selecciona la conexión autorizada de Google Sheets y el documento destinado a almacenar las encuestas de satisfacción.
+
+![Figura 7.S2.N8N03. Selección de cuenta y documento de Google Sheets](<./feature/Chapter-7/Sprint2/n8n/1 (3).png>)
+
+*Figura 7.S2.N8N03. Selección de cuenta y documento de Google Sheets.*
+
+Se inspecciona la salida de prueba del flujo para comprobar la estructura de los datos que se transferirán entre los nodos.
+
+![Figura 7.S2.N8N04. Visualización del flujo y salida de prueba](<./feature/Chapter-7/Sprint2/n8n/1 (4).png>)
+
+*Figura 7.S2.N8N04. Visualización del flujo y salida de prueba.*
+
+Se obtiene el enlace de prueba del formulario, utilizado para revisar el cuestionario antes de su publicación.
+
+![Figura 7.S2.N8N05. Obtención del enlace de prueba del formulario](<./feature/Chapter-7/Sprint2/n8n/1 (5).png>)
+
+*Figura 7.S2.N8N05. Obtención del enlace de prueba del formulario.*
+
+Se configura la operación `Append Row` y se asocia cada respuesta del cuestionario con su columna de destino.
+
+![Figura 7.S2.N8N06. Mapeo de campos de la encuesta al nodo Append Row](<./feature/Chapter-7/Sprint2/n8n/1 (6).png>)
+
+*Figura 7.S2.N8N06. Mapeo de campos de la encuesta al nodo Append Row.*
+
+Se revisa la configuración de las columnas de la hoja de cálculo que recibirá las respuestas de los propietarios.
+
+![Figura 7.S2.N8N07. Configuración de columnas de la hoja de respuestas](<./feature/Chapter-7/Sprint2/n8n/1 (7).png>)
+
+*Figura 7.S2.N8N07. Configuración de columnas de la hoja de respuestas.*
+
+Finalmente, el editor muestra el workflow en estado Published; esta evidencia acredita su publicación en n8n, no una prueba completa desde Mobile.
+
+![Figura 7.S2.N8N08. Workflow de satisfacción en estado Published](<./feature/Chapter-7/Sprint2/n8n/1 (8).png>)
+
+*Figura 7.S2.N8N08. Workflow de satisfacción en estado Published.*
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+La API ASP.NET Core expone operaciones adicionales orientadas al usuario veterinario y a la consulta del paciente dentro de una clínica. Las rutas se identifican directamente en los controllers versionados del backend. Los códigos HTTP corresponden a los **contratos declarados por el controlador**, no a solicitudes ejecutadas durante una revisión de producción.
+
+| Bounded Context | Método | Endpoint | Parámetros | Acceso y respuesta |
+|---|---|---|---|---|
+| Pet & Clinical Care | GET | `/api/v1/clinics/{clinicId}/patients/{petId}` | `clinicId` y `petId` (GUID en ruta) | Rol `veterinarian`; 200, 400, 401, 403, 404 |
+| Pet & Clinical Care | GET | `/api/v1/pets/{petId}/clinical-records/veterinarian` | `petId` (ruta), `clinicId` (query) | Rol `veterinarian`; 200, 400, 401, 403, 404 |
+| Medication Treatment | GET | `/api/v1/clinics/{clinicId}/patients/{petId}/medication-plans` | `clinicId` y `petId` (GUID en ruta) | Rol `veterinarian`; 200, 400, 401, 403, 404 |
+| Nutrition Management | GET | `/api/v1/clinics/{clinicId}/patients/{petId}/feeding-plans` | `clinicId` y `petId` (GUID en ruta) | Rol `veterinarian`; 200, 400, 401, 403, 404 |
+| Appointment Management | POST | `/api/v1/appointments` | `ScheduleAppointmentRequest` (body) | Roles `owner` o `veterinarian`; validaciones según contexto |
+| Appointment Management | PATCH | `/api/v1/appointments/{appointmentId}` | `appointmentId` (ruta), body de actualización | Roles `owner` o `veterinarian`; validaciones según contexto |
+| Appointment Management | DELETE | `/api/v1/appointments/{appointmentId}` | `appointmentId` (ruta) | Roles `owner` o `veterinarian`; validaciones según contexto |
+
+En la ruta de historial veterinario, `GetVeterinarianClinicalHistoryHandler` consulta la autorización y filtra las atenciones por `ClinicId`; por tanto, el uso del rol no reemplaza el control por relación clínica. La documentación Swagger/OpenAPI de la API se centraliza en `https://vetpax-api-production.up.railway.app/swagger/`, cuya disponibilidad y respuestas deben contrastarse con la versión finalmente desplegada.
+
+Los endpoints adicionales se complementan con el canal `wss://localhost:7175/ws/updates` probado localmente. El contrato HTTP de registro de citas se observa en las figuras 7.S2.WEBSOCKET07 y 08 de 7.2.2.4: la petición contiene identificadores de mascota, clínica y veterinario, fecha, hora y motivo; la respuesta HTTP 201 incluye identificador, datos de cita y estado. El canal WebSocket entrega eventos JSON, con `eventId`, `eventType` y `occurredAtUtc`, entre otros campos. El cliente puede usar el aviso para consultar el estado actualizado mediante REST. Los ejemplos de estas figuras son de un entorno local, no de Railway.
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+Los repositorios integrados respaldan el despliegue de los clientes y el backend. La Web Application se visualiza en el dominio Netlify configurado y el cliente Android permite recorrer el acceso a Keycloak, citas y cuidados. Se mantiene la infraestructura descrita en 7.1.4; la nueva evidencia de Sprint 2 documenta principalmente la configuración de Firebase y el workflow n8n.
+
+| Componente | Plataforma y evidencia | Alcance |
+|---|---|---|
+| Landing Page | [Netlify](https://vetpax-landing-page.netlify.app/) y commits de la sección de video | Publicación previa; actualización versionada |
+| Web Application | [Netlify](https://vetpax-web-application.netlify.app/), capturas de Sprint 2 y PR #2 | Interfaz final y código integrado |
+| Mobile Application | Android, capturas de Sprint 2 y PR #1 | Ejecución en dispositivo; distribución de APK/tienda no acreditada |
+| Backend API | Railway, [Swagger](https://vetpax-api-production.up.railway.app/swagger/) y PR #44 | Código integrado; no se adjunta nuevo log de despliegue |
+| Firebase Cloud Messaging | Consola Firebase, API v1 habilitada | Configuración del proyecto y SDK |
+| n8n | Workflow publicado en editor y Google Sheets | Automatización de encuesta configurada |
+
+**Configuración de Firebase Cloud Messaging.** Se creó el proyecto VetPax, se revisó la API Cloud Messaging v1 y la configuración de la cuenta de servicio. Se seleccionó la plataforma para el registro de aplicaciones y se consultó la configuración del SDK. Los parámetros sensibles deben permanecer en variables de entorno y no exponerse en el informe. Las capturas de Swagger y Postman se presentan con el valor de Authorization oculto. La configuración de un proyecto no equivale a demostrar una entrega push exitosa.
+
+Se crea el proyecto VetPax en Firebase para centralizar la configuración del servicio de notificaciones.
+
+![Figura 7.S2.FIREBASE01. Creación del proyecto VetPax en Firebase](<./feature/Chapter-7/Sprint2/Firebase/1.png>)
+
+*Figura 7.S2.FIREBASE01. Creación del proyecto VetPax en Firebase.*
+
+Desde la consola del proyecto se accede a los servicios disponibles y a las opciones de administración de la integración.
+
+![Figura 7.S2.FIREBASE02. Consola del proyecto creado](<./feature/Chapter-7/Sprint2/Firebase/2.png>)
+
+*Figura 7.S2.FIREBASE02. Consola del proyecto creado.*
+
+Se verifica que la API Firebase Cloud Messaging v1 esté habilitada, requisito para utilizar el servicio de envío de mensajes.
+
+![Figura 7.S2.FIREBASE03. Configuración Cloud Messaging: API v1 habilitada](<./feature/Chapter-7/Sprint2/Firebase/3.png>)
+
+*Figura 7.S2.FIREBASE03. Configuración Cloud Messaging: API v1 habilitada.*
+
+Se revisa la configuración de la cuenta de servicio y del SDK Admin para la comunicación autorizada del backend con Firebase.
+
+![Figura 7.S2.FIREBASE04. Configuración de cuenta de servicio y SDK Admin](<./feature/Chapter-7/Sprint2/Firebase/4.png>)
+
+*Figura 7.S2.FIREBASE04. Configuración de cuenta de servicio y SDK Admin.*
+
+Se identifican las plataformas disponibles para registrar los clientes de VetPax dentro del proyecto de Firebase.
+
+![Figura 7.S2.FIREBASE05. Selección de plataformas de aplicación](<./feature/Chapter-7/Sprint2/Firebase/5.png>)
+
+*Figura 7.S2.FIREBASE05. Selección de plataformas de aplicación.*
+
+Se consulta la información general del proyecto para identificar la configuración correspondiente a VetPax.
+
+![Figura 7.S2.FIREBASE06. Información general del proyecto Firebase](<./feature/Chapter-7/Sprint2/Firebase/6.png>)
+
+*Figura 7.S2.FIREBASE06. Información general del proyecto Firebase.*
+
+Se revisan los parámetros del SDK para la aplicación web; esta captura documenta su configuración, no la entrega efectiva de notificaciones.
+
+![Figura 7.S2.FIREBASE07. Configuración del SDK de Firebase para aplicación web](<./feature/Chapter-7/Sprint2/Firebase/7.png>)
+
+*Figura 7.S2.FIREBASE07. Configuración del SDK de Firebase para aplicación web.*
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
+
+La colaboración se refleja en Jira y en los historiales de los repositorios. Los paneles de GitHub Insights tienen ventanas diferentes: Backend corresponde al 24 de noviembre–1 de diciembre y Web, Mobile y Landing al 1 de noviembre–1 de diciembre. Las métricas no equivalen a la totalidad del Sprint 2 y excluyen merges en los conteos de commits. Contributors utiliza una ventana de tres meses y Network representa la integración entre ramas.
+
+| Repositorio | Período de Pulse | PR fusionados | Autores | Commits en main | Commits en todas las ramas |
+|---|---|---:|---:|---:|---:|
+| Backend | 24/11–01/12 | 16 | 2 | 9 | 10 |
+| Web Application | 01/11–01/12 | 2 | 4 | 76 | 76 |
+| Mobile Application | 01/11–01/12 | 1 | 4 | 50 | 50 |
+| Landing Page | 01/11–01/12 | 0 | 1 | 1 | 1 |
+
+Las cifras son las que muestra cada captura y no incluyen necesariamente los commits posteriores al corte. Los gráficos de contribuciones identifican aportes de Radv2005, Valentino10113, HenryDiaz12 y adrianvalerio13 en los distintos repositorios.
+
+El panel Pulse del repositorio de backend resume la actividad registrada en el período seleccionado.
+
+![Figura 7.S2.IBackend1. GitHub Insights – Backend: Pulse](<./feature/Chapter-7/Sprint2/Insights/Backend/1.png>)
+
+*Figura 7.S2.IBackend1. GitHub Insights – Backend: Pulse.*
+
+El gráfico Contributors del repositorio de backend permite observar la distribución temporal de las contribuciones.
+
+![Figura 7.S2.IBackend2. GitHub Insights – Backend: Contributors](<./feature/Chapter-7/Sprint2/Insights/Backend/2.png>)
+
+*Figura 7.S2.IBackend2. GitHub Insights – Backend: Contributors.*
+
+La vista Network del repositorio de backend permite identificar la relación entre las ramas y sus integraciones.
+
+![Figura 7.S2.IBackend3. GitHub Insights – Backend: Network](<./feature/Chapter-7/Sprint2/Insights/Backend/3.png>)
+
+*Figura 7.S2.IBackend3. GitHub Insights – Backend: Network.*
+
+El panel Pulse del repositorio de aplicación web resume la actividad registrada en el período seleccionado.
+
+![Figura 7.S2.IWeb1. GitHub Insights – Web: Pulse](<./feature/Chapter-7/Sprint2/Insights/Web/1.png>)
+
+*Figura 7.S2.IWeb1. GitHub Insights – Web: Pulse.*
+
+El gráfico Contributors del repositorio de aplicación web permite observar la distribución temporal de las contribuciones.
+
+![Figura 7.S2.IWeb2. GitHub Insights – Web: Contributors](<./feature/Chapter-7/Sprint2/Insights/Web/2.png>)
+
+*Figura 7.S2.IWeb2. GitHub Insights – Web: Contributors.*
+
+La vista Network del repositorio de aplicación web permite identificar la relación entre las ramas y sus integraciones.
+
+![Figura 7.S2.IWeb3. GitHub Insights – Web: Network](<./feature/Chapter-7/Sprint2/Insights/Web/3.png>)
+
+*Figura 7.S2.IWeb3. GitHub Insights – Web: Network.*
+
+El panel Pulse del repositorio de aplicación móvil resume la actividad registrada en el período seleccionado.
+
+![Figura 7.S2.IMobile1. GitHub Insights – Mobile: Pulse](<./feature/Chapter-7/Sprint2/Insights/Mobile/1.png>)
+
+*Figura 7.S2.IMobile1. GitHub Insights – Mobile: Pulse.*
+
+El gráfico Contributors del repositorio de aplicación móvil permite observar la distribución temporal de las contribuciones.
+
+![Figura 7.S2.IMobile2. GitHub Insights – Mobile: Contributors](<./feature/Chapter-7/Sprint2/Insights/Mobile/2.png>)
+
+*Figura 7.S2.IMobile2. GitHub Insights – Mobile: Contributors.*
+
+La vista Network del repositorio de aplicación móvil permite identificar la relación entre las ramas y sus integraciones.
+
+![Figura 7.S2.IMobile3. GitHub Insights – Mobile: Network](<./feature/Chapter-7/Sprint2/Insights/Mobile/3.png>)
+
+*Figura 7.S2.IMobile3. GitHub Insights – Mobile: Network.*
+
+El panel Pulse del repositorio de Landing Page resume la actividad registrada en el período seleccionado.
+
+![Figura 7.S2.ILanding1. GitHub Insights – Landing: Pulse](<./feature/Chapter-7/Sprint2/Insights/Landing/1.png>)
+
+*Figura 7.S2.ILanding1. GitHub Insights – Landing: Pulse.*
+
+El gráfico Contributors del repositorio de Landing Page permite observar la distribución temporal de las contribuciones.
+
+![Figura 7.S2.ILanding2. GitHub Insights – Landing: Contributors](<./feature/Chapter-7/Sprint2/Insights/Landing/2.png>)
+
+*Figura 7.S2.ILanding2. GitHub Insights – Landing: Contributors.*
+
+## 7.3. Validation Interviews
+
+La validación se organiza en dos grupos: profesionales veterinarios y propietarios de mascotas geriátricas o con enfermedades crónicas. Se presenta el registro de seis segmentos de la grabación de entrevistas y la evaluación heurística de la experiencia de usuario.
 
 Estas entrevistas permiten conocer la percepción de los usuarios sobre las funcionalidades implementadas, identificar posibles dificultades durante la navegación y evaluar si la plataforma responde a las necesidades relacionadas con el seguimiento clínico, la administración de medicamentos, los planes de alimentación y la gestión de citas veterinarias.
 
-En esta sección, buscamos comprobar que VetPax facilite la continuidad del cuidado de las mascotas, mejore la comunicación entre propietarios y profesionales veterinarios y contribuya a mantener un seguimiento organizado de su salud.
+El protocolo contempla presentación del participante, comprensión de la propuesta de valor, ejecución de tareas según el rol y valoración final. Las preguntas buscan identificar facilidad de uso, utilidad percibida y oportunidades de mejora en la Landing Page y en los productos digitales.
 
-### 7.3.1. Diseño de entrevistas
+| Segmento | Tareas | Preguntas de validación |
+|---|---|---|
+| Veterinarios | Explorar panel, listado de pacientes, ficha clínica, evolución, atención y agenda | ¿Se comprende la navegación? ¿Es útil centralizar los antecedentes? ¿Qué información falta? ¿Qué cambiaría del registro de atención y agenda? |
+| Propietarios | Explorar inicio, registro de mascota, citas, cuidados y constancia | ¿Es sencillo encontrar la información? ¿Los recordatorios son útiles? ¿Qué dificultaría el uso cotidiano? ¿Recomendaría la aplicación? |
+| Ambos | Identificar propuesta de valor y accesos en Landing Page | ¿Se distingue el producto correspondiente a cada rol? ¿Los textos y controles son comprensibles? |
 
-**Objetivos**
-
-Recoger información sobre la experiencia, percepción y nivel de aceptación de los propietarios de mascotas geriátricas o con enfermedades crónicas, evaluando la facilidad de uso, el seguimiento del historial clínico, la gestión de citas, los recordatorios de medicación y alimentación, y las funcionalidades de constancia y gamificación.
-
-Asimismo, evaluar la experiencia de los profesionales veterinarios y representantes de clínicas, considerando la gestión de pacientes, el registro de atenciones clínicas, la consulta de historiales, el seguimiento de la evolución de las mascotas y la administración de citas veterinarias.
-
-### 7.3.2. Entrevistas de validación
-
-Una vez desarrollada la propuesta de VetPax, se realizaron entrevistas de validación con propietarios de mascotas y profesionales veterinarios, con la finalidad de evaluar la aceptación, comprensión y utilidad de las funcionalidades implementadas en la plataforma.
-
-Durante estas entrevistas, se presentó VetPax a los participantes para que pudieran explorar sus principales funcionalidades de acuerdo con el rol que desempeñan.
-
-La validación estuvo orientada a identificar posibles dificultades de navegación, conocer la percepción de los usuarios sobre las funcionalidades disponibles y recoger sugerencias de mejora. Asimismo, se buscó determinar si la solución facilita el seguimiento clínico, la organización de tratamientos, la gestión de citas y la continuidad del cuidado de las mascotas.
-
-**Objetivos**
-
-- Evaluar si los propietarios y profesionales veterinarios comprenden la propuesta de valor y las funcionalidades principales de VetPax.
-- Identificar dificultades de navegación, comprensión y utilización de las aplicaciones móvil y web.
-- Validar la utilidad del historial clínico y el seguimiento de la evolución de las mascotas.
-- Conocer la percepción de los propietarios sobre los recordatorios de medicación, alimentación y citas veterinarias.
-- Evaluar la utilidad de las funcionalidades de gestión de pacientes, agenda y registro de atenciones clínicas para los profesionales veterinarios.
-- Validar la aceptación del sistema de constancia y gamificación como mecanismo para incentivar el cumplimiento de los cuidados.
-- Recopilar observaciones y sugerencias que permitan identificar oportunidades de mejora en VetPax.
-
----
-
-### Propietario de mascota geriátrica o con enfermedad crónica
-
-##### Presentación del entrevistado
-
-- ¿Cuál es su nombre?
-- ¿Qué edad tiene?
-- ¿Cuántas mascotas tiene actualmente?
-- ¿Qué edad tiene su mascota y qué condición de salud presenta?
-- ¿Hace cuánto tiempo lleva cuidando a su mascota bajo estas condiciones?
-- ¿Con qué frecuencia lleva a su mascota a controles veterinarios?
-
-##### Comprensión y navegación de la aplicación
-
-- ¿Te resultó fácil comprender la propuesta de VetPax y el propósito de la aplicación?
-- ¿Te pareció sencilla la navegación por las diferentes secciones de la aplicación móvil?
-- ¿Pudiste identificar fácilmente las opciones disponibles para gestionar la información de tu mascota?
-- ¿La información presentada en las diferentes pantallas fue clara y fácil de entender?
-- ¿Tuviste alguna dificultad para encontrar o utilizar alguna funcionalidad?
-- ¿Consideras que el diseño y la organización de la aplicación facilitan su utilización?
-
-##### Gestión del historial clínico
-
-- ¿Te resultó sencillo registrar y consultar la información de tu mascota?
-- ¿Consideras útil tener el historial clínico de tu mascota disponible desde tu celular?
-- ¿Te pareció clara la información relacionada con los diagnósticos, observaciones y atenciones veterinarias?
-- ¿Consideras importante poder consultar los antecedentes clínicos de tu mascota cuando acudes a una nueva consulta veterinaria?
-- ¿Qué te pareció poder visualizar la evolución clínica de tu mascota mediante la información registrada?
-
-##### Gestión de citas veterinarias
-
-- ¿Te resultó sencillo consultar las citas veterinarias programadas para tu mascota?
-- ¿Qué te pareció la funcionalidad para agendar una nueva cita veterinaria?
-- ¿Pudiste identificar fácilmente las opciones para cancelar o reprogramar una cita?
-- ¿Consideras útil recibir recordatorios sobre las próximas citas veterinarias?
-- ¿Crees que estas funcionalidades te ayudarían a organizar mejor los controles médicos de tu mascota?
-
-##### Tratamiento y recordatorios de medicación
-
-- ¿Te resultó sencillo consultar los medicamentos y tratamientos registrados para tu mascota?
-- ¿Consideras útil recibir recordatorios sobre los horarios en los que debes administrar los medicamentos?
-- ¿Te pareció clara la información sobre las dosis, frecuencias y duración de los tratamientos?
-- ¿Qué te pareció poder registrar desde la aplicación cuando administras una dosis de medicamento?
-- ¿Consideras que estas funcionalidades te ayudarían a cumplir adecuadamente con el tratamiento de tu mascota?
-
-##### Planes de alimentación y nutrición
-
-- ¿Te resultó sencillo consultar el plan de alimentación de tu mascota?
-- ¿Consideras útil disponer de indicaciones sobre los alimentos, cantidades y frecuencias recomendadas?
-- ¿Te pareció clara la información presentada en el plan de alimentación?
-- ¿Qué te parecieron los recordatorios de alimentación según los horarios establecidos?
-- ¿Consideras que esta funcionalidad facilitaría el cumplimiento de las recomendaciones nutricionales indicadas por el veterinario?
-
-##### Constancia y gamificación
-
-- ¿Pudiste identificar fácilmente tu nivel de constancia dentro de la aplicación?
-- ¿Qué te pareció el sistema de niveles y reconocimientos, como Bronce, Plata y Oro?
-- ¿Consideras que recibir reconocimientos por cumplir con los cuidados de tu mascota te motivaría a mantener una rutina constante?
-- ¿Te resultó clara la información sobre tu progreso y las actividades que contribuyen a mejorar tu nivel?
-- ¿Qué mejorarías de esta funcionalidad para que resulte más motivadora?
-
-##### Valoración de experiencia
-
-- Del 1 al 10, ¿qué tan fácil te resultó utilizar VetPax desde tu celular?
-- Del 1 al 10, ¿qué tan útil te pareció la aplicación para el cuidado y seguimiento de tu mascota?
-- ¿Qué funcionalidad te pareció más valiosa?
-- ¿Qué funcionalidad consideras que necesita mejoras?
-- ¿Qué otra característica agregarías a la aplicación móvil?
-- ¿Recomendarías VetPax a otros propietarios de mascotas geriátricas o con enfermedades crónicas?
-
----
-
-### Profesional veterinario o representante de clínica veterinaria
-
-##### Presentación del entrevistado
-
-- ¿Cuál es su nombre?
-- ¿Qué edad tiene?
-- ¿Cuál es su profesión o cargo dentro de la clínica veterinaria?
-- ¿Cuántos años de experiencia tiene en el sector veterinario?
-- ¿Qué tipo de pacientes atiende con mayor frecuencia?
-- ¿Cuántos pacientes geriátricos o con enfermedades crónicas atiende aproximadamente al mes?
-- ¿Qué herramientas utiliza actualmente para gestionar los historiales clínicos y las citas de sus pacientes?
-
-##### Comprensión y navegación de la plataforma
+La pauta incluye preguntas sobre los datos del participante, frecuencia de controles, herramientas actuales, comprensión de la interfaz y satisfacción. Se registran las observaciones y sugerencias sin convertirlas automáticamente en defectos heurísticos; cada problema se analiza según su impacto y evidencia.
 
 - ¿Te resultó fácil comprender la propuesta de VetPax y su utilidad para el trabajo veterinario?
 - ¿Te pareció sencilla la navegación por las diferentes secciones de la aplicación web?
@@ -949,52 +1456,212 @@ La validación estuvo orientada a identificar posibles dificultades de navegaci�
 
 ##### Gestión de la clínica
 
-- ¿Te resultó sencillo consultar la información general de la clínica desde la plataforma?
-- ¿Consideras útil disponer de una sección para gestionar los datos y horarios de atención de la clínica?
-- ¿Te pareció clara la organización de las opciones disponibles para administrar la información de la clínica?
-- ¿Qué otra funcionalidad considerarías necesaria para mejorar la gestión de una clínica veterinaria?
+La grabación consolidada se encuentra en [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&e=OpksDm). La duración de los primeros cinco segmentos se calcula por diferencia entre los inicios consecutivos; la duración del último requiere conocer el final del video. Los resúmenes existentes se conservan y los datos de contexto previos se distinguen de las respuestas de validación.
 
-##### Valoración de experiencia
+| Segmento del video | Participante | Inicio | Duración del segmento |
+|---|---|---|---|
+| Veterinario 1 | Vivian Chipana | 00:00 | 14:41 |
+| Veterinario 2 | Luis Becerra | 14:41 | 10:02 |
+| Veterinario 3 | Victor Ccopa | 24:43 | 09:03 |
+| Owner 1 | Jocelyn Almerco | 33:46 | 11:44 |
+| Owner 2 | Diego Vilca | 45:30 | 03:59 |
+| Owner 3 | Diego Bastidas | 49:29 | Hasta el final; duración por confirmar |
 
-- Del 1 al 10, ¿qué tan fácil te resultó utilizar VetPax desde la aplicación web?
-- Del 1 al 10, ¿qué tan útil consideras que sería VetPax para gestionar y realizar el seguimiento de los pacientes de tu clínica?
-- ¿Qué funcionalidad te pareció más valiosa?
-- ¿Qué funcionalidad consideras que necesita mejoras?
-- ¿Qué otra característica agregarías a la plataforma web?
-- ¿Considerarías implementar VetPax como una herramienta de apoyo en tu clínica veterinaria?
-- ¿Recomendarías VetPax a otros profesionales o clínicas veterinarias?
+*Segmento Objetivo - Profesional veterinario o representante de clínica veterinaria*
 
-| Sesión | Segmento | Participante autorizado | Tareas ejecutadas | Resultado y observaciones | Video / minuto |
-|---|---|---|---|---|---|
-| Por registrar | Propietarios | Sin registro recibido | Según protocolo de 7.3.1 | Sin resultados de sesión recibidos | Sin grabación recibida |
-| Por registrar | Veterinarios / clínicas | Sin registro recibido | Según protocolo de 7.3.1 | Sin resultados de sesión recibidos | Sin grabación recibida |
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #1</th></tr>
+  <tr><td>Nombre</td><td>Vivian</td></tr>
+  <tr><td>Apellidos</td><td>Chipana</td></tr>
+  <tr><td>Edad</td><td>No consignada</td></tr>
+  <tr><td>Distrito</td><td>No consignado</td></tr>
+  <tr><td>Rol</td><td>Profesional veterinaria</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Sprint2/Entrevistas_Heuristicas/Veterinario_1.png" alt="Entrevista - Vivian Chipana" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>00:00 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>14:41 min</td></tr>
+  <tr><td>Resumen</td><td>Según el resumen aportado por el equipo, la participante manifiesta una valoración favorable de VetPax y plantea aspectos de la aplicación susceptibles de mejora. La entrevista permite orientar la revisión de la experiencia del perfil veterinario; las observaciones específicas y los datos demográficos deben contrastarse con la grabación.</td></tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #2</th></tr>
+  <tr><td>Nombre</td><td>Luis</td></tr>
+  <tr><td>Apellidos</td><td>Becerra</td></tr>
+  <tr><td>Edad</td><td>34 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Medico veterinario</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-luis.png" alt="Entrevista - Luis Becerra" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>14:41 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>10:02 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Luis Becerra, de 34 años, médico veterinario con aproximadamente 8 años de experiencia profesional y encargado de la atención clínica de animales menores, participa en la evaluación de VetPax para comprobar su utilidad en la gestión de una clínica veterinaria. Durante la presentación, se evalúa cómo la plataforma permite centralizar la información de los pacientes, consultar sus historiales clínicos, registrar nuevas atenciones y organizar las citas veterinarias. Asimismo, se revisa la gestión de la información de la clínica y el seguimiento de pacientes geriátricos o con enfermedades crónicas, considerando que actualmente utiliza fichas físicas, archivos de Excel y WhatsApp para realizar estas actividades. El entrevistado destaca especialmente la utilidad del historial clínico para consultar los antecedentes y la evolución de las mascotas, aunque considera necesario incorporar información adicional como signos vitales, alergias y resultados de exámenes. También propone implementar recordatorios automáticos para las citas, un módulo de inventario de medicamentos y gráficos sobre la evolución clínica de los pacientes. Finalmente, califica la facilidad de uso de VetPax con un 8 sobre 10 y su utilidad con un 9 sobre 10, mostrando interés en implementarla inicialmente durante un periodo de prueba y recomendándola a otras clínicas veterinarias, especialmente aquellas que todavía utilizan registros físicos.</td></tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #3</th></tr>
+  <tr><td>Nombre</td><td>Victor</td></tr>
+  <tr><td>Apellidos</td><td>Ccopa</td></tr>
+  <tr><td>Edad</td><td>27 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Medico veterinario</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-victor.png" alt="Entrevista - Victor ccopa" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>24:43 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>09:03 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Victor Ccopa, de 27 años, médico veterinario con 5 años de experiencia profesional y encargado de la atención clínica y seguimiento de pacientes, participa en la evaluación de VetPax para comprobar su utilidad en la gestión de una clínica veterinaria. Durante la presentación, se evalúa cómo la plataforma permite centralizar la información de los pacientes, consultar sus historiales clínicos, registrar nuevas atenciones y organizar las citas veterinarias. Asimismo, se revisa la administración de la información de la clínica y el seguimiento de pacientes geriátricos o con enfermedades crónicas, considerando que actualmente utiliza registros físicos, archivos de Excel y WhatsApp para realizar estas actividades. El entrevistado destaca especialmente la gestión centralizada de los pacientes y sus historiales clínicos, ya que facilita la consulta de antecedentes y el seguimiento de su evolución. También propone incorporar recordatorios automáticos para las citas, opciones para reprogramar consultas, carga de resultados de laboratorio y reportes estadísticos de las atenciones. Finalmente, califica tanto la facilidad de uso como la utilidad de VetPax con un 9 sobre 10, considera que podría implementarla como herramienta de apoyo en su clínica y la recomendaría a otros profesionales veterinarios.</td></tr>
+</table>
+
+*Segmento Objetivo - Propietario de mascota geriátrica o con enfermedad crónica*
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #1</th></tr>
+  <tr><td>Nombre</td><td>Jocelyn</td></tr>
+  <tr><td>Apellidos</td><td>Almerco</td></tr>
+  <tr><td>Edad</td><td>23 años</td></tr>
+  <tr><td>Distrito</td><td>Lima Metropolitana</td></tr>
+  <tr><td>Rol</td><td>Propietaria de mascota geriatrica</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Evidence-interview/entrevista-jocelyn.png" alt="Entrevista - Jocelyn Almerco" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>33:46 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>11:44 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de validación, Jocelyn Almerco, de 23 años, propietaria de un perro de 11 años que presenta problemas de movilidad y cansancio al caminar, participa en la evaluación de VetPax para comprobar la utilidad y facilidad de uso de sus funcionalidades. Durante la presentación, se evalúa cómo la aplicación permite gestionar el historial clínico, organizar las citas veterinarias y llevar un mejor control de los tratamientos y medicamentos de su mascota. Asimismo, se revisan los planes de alimentación, los recordatorios y el sistema de constancia mediante niveles y reconocimientos. La entrevistada considera que la aplicación es sencilla de utilizar y destaca especialmente la utilidad de los recordatorios de medicamentos y el historial clínico, ya que le permitirían evitar olvidos y tener toda la información de su mascota organizada. También propone mejorar la personalización de las notificaciones, incorporar metas semanales y permitir registrar diariamente el estado de salud y la movilidad de su perro para facilitar el seguimiento veterinario. Finalmente, califica la facilidad de uso y utilidad de VetPax con un 9 sobre 10 y manifiesta que recomendaría la aplicación a otros propietarios de mascotas geriátricas o con enfermedades crónicas.</td></tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #2</th></tr>
+  <tr><td>Nombre</td><td>Diego</td></tr>
+  <tr><td>Apellidos</td><td>Vilca</td></tr>
+  <tr><td>Edad</td><td>21 años</td></tr>
+  <tr><td>Distrito</td><td>La Victoria</td></tr>
+  <tr><td>Rol</td><td>Propietario de mascotas</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Sprint2/Entrevistas_Heuristicas/owner_2.png" alt="Entrevista - Diego Vilca" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>45:30 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>03:59 min</td></tr>
+  <tr><td>Resumen</td><td>En la entrevista de descubrimiento del Capítulo II, Diego Vilca es identificado como estudiante universitario responsable de dos perros, uno con enfermedad renal crónica, y expresa dificultades para disponer de tiempo para los controles veterinarios. Este contexto permite evaluar la pertinencia de organizar citas, tratamientos y seguimiento de mascotas en VetPax. Su segmento de validación comienza en 45:30; no se atribuyen puntuaciones ni recomendaciones específicas sin revisar su respuesta en el video.</td></tr>
+</table>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <tr><th colspan="2" style="text-align: left;">Entrevista #3</th></tr>
+  <tr><td>Nombre</td><td>Diego</td></tr>
+  <tr><td>Apellidos</td><td>Bastidas</td></tr>
+  <tr><td>Edad</td><td>24 años</td></tr>
+  <tr><td>Distrito</td><td>Miraflores</td></tr>
+  <tr><td>Rol</td><td>Owner 3 según orden de grabación; profesional del sector veterinario según Capítulo II</td></tr>
+  <tr><td>Evidencia</td><td><img src="./feature/Chapter-7/Sprint2/Entrevistas_Heuristicas/owner_3.png" alt="Entrevista - Diego Bastidas" width="420"/></td></tr>
+  <tr><td>Link</td><td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=OpksDm">Video de validación</a></td></tr>
+  <tr><td>Timing donde inicia la entrevista</td><td>49:29 min</td></tr>
+  <tr><td>Duración de la entrevista</td><td>Hasta el final del video (por confirmar)</td></tr>
+  <tr><td>Resumen</td><td>En el Capítulo II, Diego Bastidas se presenta como profesional vinculado al sector veterinario, con dificultades en los mecanismos actuales de gestión de clientes y pacientes. Su contexto permite contrastar el valor de centralizar la información y reducir la carga operativa. El equipo lo identifica como Owner 3 en la secuencia de validación. Su condición como propietario de mascota y sus observaciones específicas de esta sesión requieren confirmación en la grabación.</td></tr>
+</table>
 
 ### 7.3.3. Evaluaciones según heurísticas
 
-Se utilizará la matriz de evaluación heurística indicada en el **Anexo D** del enunciado, relacionando hallazgos de entrevistas con el principio afectado, su severidad y una recomendación de mejora. Como preparación, se plantean estos aspectos a observar; **no constituyen resultados atribuidos a entrevistados**:
+**UX Heuristics & Principles Evaluation — Usability, Inclusive Design, Information Architecture**
 
-| Aspecto por evaluar | Heurística asociada | Evidencia que se deberá registrar |
-|---|---|---|
-| Claridad de los mensajes y nombres de secciones | Correspondencia con el mundo real | Comentarios sobre términos desconocidos o ambiguos |
-| Identificación y comportamiento de los botones CTA | Consistencia y estándares | Ruta elegida, expectativas y destino observado |
-| Navegación móvil y retorno a secciones | Control y libertad del usuario | Errores de navegación, retrocesos y facilidad de uso |
-| Organización de beneficios para propietarios y clínicas | Reconocimiento antes que recuerdo | Dificultades para encontrar información relevante |
-| Legibilidad y adaptación a distintos tamaños de pantalla | Diseño estético y minimalista / accesibilidad | Observaciones sobre lectura, jerarquía y tamaño de controles |
+| Datos generales | Información |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | Arquitecturas de Software Emergentes (1ASI0728) |
+| Sección | 9061 |
+| Profesor | Ernesto Ocampo Tello |
+| Auditor | PawVital Tech – Grupo 4 |
+| Cliente(s) | Participantes de la grabación de validación descritos en 7.3.2 |
+| Site o App a evaluar | VetPax Web Application y Mobile Application |
+| Evidencia | [Entrevistas de validación y heurísticas](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&e=OpksDm) |
 
-La severidad de cada problema, las evidencias específicas y las recomendaciones finales deberán basarse en los registros reales de las sesiones, no en supuestos.
+**Tareas a evaluar.** Se incluyen la selección del idioma, búsqueda y navegación de pacientes, acceso al sistema y consulta del perfil. No se incluyen pruebas de rendimiento, seguridad de backend, interoperabilidad de proveedores ni accesibilidad con tecnologías de asistencia; estas requieren evaluaciones específicas. Se consideran usabilidad, arquitectura de información y diseño inclusivo, con énfasis en consistencia, jerarquía visual y legibilidad.
+
+**Escala de severidad.** 0 = no es un problema; 1 = problema cosmético; 2 = problema menor; 3 = problema mayor; 4 = problema crítico. La severidad se asigna como valoración técnica del equipo según impacto, frecuencia y persistencia, no como puntuación emitida por los entrevistados.
+
+| ID | Problema | Principio / categoría | Severidad | Corrección |
+|---|---|---|---:|---|
+| H01 | Elemento gráfico redundante en selector de idioma | Consistencia y estándares; diseño minimalista | 1 | Simplificar identificación del idioma |
+| H02 | Búsqueda aislada del encabezado | Arquitectura de información; reconocimiento antes que recuerdo | 2 | Integrar búsqueda al encabezado común |
+| H03 | Jerarquía tipográfica inconsistente en inicio de sesión | Inclusive Design: legibilidad; consistencia | 2 | Unificar escala tipográfica y jerarquía |
+| H04 | Perfil móvil con diseño distinto al resto de pantallas | Consistencia y estándares; diseño minimalista | 2 | Aplicar componentes y estilos compartidos |
+
+**Descripción de problemas y correcciones.** Las capturas anotadas muestran los elementos revisados. El equipo comunica que las cuatro mejoras se han realizado. Las capturas de ejecución actual y los commits de refinamiento complementan esa evidencia; no se presenta una medición posterior de satisfacción ni una prueba formal de accesibilidad.
+
+**H01 — Simplificación del selector de idioma** — Severidad: 1.
+
+**Problema:** El selector de idioma del panel web presenta elementos gráficos que compiten con la identificación ES/EN. Su redundancia añade ruido visual a la barra superior.
+
+**Recomendación y corrección:** Eliminar el símbolo redundante, mantener etiquetas de idioma claras y un estado seleccionado distinguible. La navegación debe conservar una indicación accesible para el control.
+
+**Justificación:** La simplificación favorece la consistencia y evita que el selector atraiga atención innecesaria. La barra revisada se aprecia en el recorrido Web de 7.2.2.5.
+
+![Figura 7.S2.H01. Evidencia del elemento de interfaz evaluado](<./feature/Chapter-7/Sprint2/Heuristicas/1_quitar_simbolo_en_es.png>)
+
+*Figura 7.S2.H01. Evidencia del elemento de interfaz evaluado.*
+
+**H02 — Integración de la búsqueda con el encabezado** — Severidad: 2.
+
+**Problema:** La búsqueda de pacientes se presenta separada del encabezado principal, dificultando reconocer su relación con la navegación y los módulos.
+
+**Recomendación y corrección:** Integrar la búsqueda en el encabezado compartido y conservar un campo identificable con etiqueta o texto descriptivo.
+
+**Justificación:** Una posición consistente disminuye el esfuerzo de localización y favorece la arquitectura de información.
+
+![Figura 7.S2.H02. Evidencia del elemento de interfaz evaluado](<./feature/Chapter-7/Sprint2/Heuristicas/2_combinar_busqueda_con_encabezado.jpeg>)
+
+*Figura 7.S2.H02. Evidencia del elemento de interfaz evaluado.*
+
+**H03 — Unificación de la escala tipográfica** — Severidad: 2.
+
+**Problema:** La pantalla de acceso presenta diferencias de tamaño entre el título, subtítulo y otros textos, que debilitan la jerarquía y legibilidad.
+
+**Recomendación y corrección:** Aplicar una escala tipográfica común, distinguir título, descripción y etiquetas y revisar contraste y tamaño efectivo.
+
+**Justificación:** La estandarización de tipografía está respaldada por el commit Mobile e0998e6420; mejora la coherencia visual. No demuestra por sí sola cumplimiento de WCAG.
+
+![Figura 7.S2.H03. Evidencia del elemento de interfaz evaluado](<./feature/Chapter-7/Sprint2/Heuristicas/3_integrar_tamaño_letra.jpeg>)
+
+*Figura 7.S2.H03. Evidencia del elemento de interfaz evaluado.*
+
+**H04 — Consistencia del perfil móvil** — Severidad: 2.
+
+**Problema:** El perfil previo utiliza una organización y estilos que difieren de otras pantallas del propietario.
+
+**Recomendación y corrección:** Unificar tarjetas, espaciado, colores, títulos y acciones con el sistema visual del resto de Mobile.
+
+**Justificación:** La pantalla actual de perfil (Figura 7.S2.MOBILE18) muestra una estructura por secciones y tarjetas, coherente con el refinamiento de experiencia.
+
+![Figura 7.S2.H04. Evidencia del elemento de interfaz evaluado](<./feature/Chapter-7/Sprint2/Heuristicas/4_mejorar_integrar_mismo_diseño.jpeg>)
+
+*Figura 7.S2.H04. Evidencia del elemento de interfaz evaluado.*
+
+**Resultado de la evaluación.** Las mejoras se orientan a disminuir inconsistencias de navegación y presentación. La evidencia de Sprint 2 permite observar el rediseño de las interfaces; para cuantificar su efecto se recomienda volver a ejecutar las tareas de validación con los mismos criterios y registrar los resultados. No se infieren respuestas individuales a partir de capturas anotadas.
 
 ## 7.4. Video About-the-Product
 
-El video *About-the-Product* tiene el propósito de presentar la solución VetPax y permitir que ambos segmentos objetivo comprendan su propuesta de valor, el alcance de la Landing Page y la relación con las aplicaciones móvil y web. La Landing Page contiene un espacio previsto para incorporar un video, pero **no se adjuntó un video publicado, su enlace de Microsoft Stream/YouTube ni un testimonio autorizado**. Por tanto, no se indica una duración o un enlace ficticio.
+El video About-the-Product de VetPax presenta la propuesta de valor de PawVital Tech y el recorrido de sus tres productos digitales: la Landing Page, la aplicación web dirigida a profesionales veterinarios y la aplicación móvil dirigida a propietarios de mascotas. Su finalidad es mostrar cómo estas herramientas contribuyen al seguimiento clínico, nutricional y terapéutico de mascotas geriátricas o con enfermedades crónicas.
 
-**Secuencia propuesta para la producción del video**
+**Video About-the-Product:** [VetPax – Demostración del producto (YouTube)](https://youtu.be/BUdqrinShuk).
 
-| Bloque | Contenido previsto | Evidencia disponible para su preparación |
+La demostración se organiza en los siguientes bloques, según los tiempos identificados por el equipo:
+
+| Producto digital | Intervalo / Timing | Descripción |
 |---|---|---|
-| Introducción | Problema del seguimiento de mascotas geriátricas y crónicas y presentación de PawVital Tech | Contexto del proyecto y capturas de la Landing Page |
-| Presentación de VetPax | Descripción de la solución, segmento de propietarios y segmento veterinario | `Landing_Page/Web/1.png`, `Web/3.png`, `Web/5.png`, `Web/6.png` |
-| Demostración | Recorrido por la Landing Page y botones CTA, mostrando versiones de escritorio y móvil | `Landing_Page/Web/*`, `Landing_Page/Mobil/*` |
-| Evidencia de producto | Breve vista de aplicaciones y arquitectura que solo muestre módulos efectivamente ejecutados | Repositorios GitHub y evidencias técnicas de este capítulo |
-| Cierre y testimonio | Opinión positiva real de un entrevistado, con su autorización, y llamado a conocer VetPax | Se incorpora únicamente cuando exista una entrevista real y consentimiento |
+| Landing Page | [00:00](https://youtu.be/BUdqrinShuk?t=0) – 01:28 | Presentación de VetPax, su propuesta de valor y los productos dirigidos a propietarios y profesionales veterinarios. |
+| Web Application | [01:29](https://youtu.be/BUdqrinShuk?t=89) – 09:44 | Demostración de la aplicación web para la gestión veterinaria, con las capacidades de pacientes, seguimiento clínico y citas documentadas en este capítulo. |
+| Mobile Application | [09:43](https://youtu.be/BUdqrinShuk?t=583) – final del video | Demostración de la aplicación móvil para el propietario y su experiencia de seguimiento de mascotas, citas y cuidados. |
 
-**Estado de publicación:** el material recibido contiene capturas de la Landing Page, pero no un archivo final de video ni enlaces o timings demostrables. Los enlaces y el testimonio se documentarán cuando existan, sin tratarlos como entregables realizados en esta versión.
+Los tiempos corresponden al registro proporcionado por el equipo; la transición entre Web y Mobile se sitúa entre 09:43 y 09:44. El recorrido complementa las evidencias de ejecución de Sprint 2 y permite acceder a cada producto mediante los enlaces temporales del video. El enlace About-the-Team corresponde a un entregable audiovisual independiente.
+
+<!-- Agregar captura representativa del video, duración total exacta, enlace de Microsoft Stream específico del About-the-Product y testimonio autorizado cuando se disponga de esas evidencias. Comprobar que el iframe de la Landing Page apunta a la versión BUdqrinShuk. Los tiempos y la descripción de los bloques se basan en lo indicado por el equipo; no se ha reproducido el video para confirmar el detalle de cada flujo. -->
+
+<div style="page-break-after: always;"></div>
+
+## Video About-The-Team
+
+<!-- Este apartado corresponde a Conclusiones y recomendaciones en el enunciado. Tras integrar el capítulo al informe, ubicarlo en la sección de conclusiones; no duplicarlo si ya existe. -->
+
+El video About-The-Team de PawVital Tech constituye el registro audiovisual de la retrospectiva del equipo sobre el desarrollo de VetPax. Su propósito es presentar las experiencias de colaboración, los aprendizajes técnicos y las oportunidades de mejora durante el desarrollo de la solución.
+
+**Enlace a Microsoft Stream:** [VetPax – About the Team | PawVital Tech](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQDAfa_NwjucS4aS7dasWDJiAe1X3BjV2qvHpJbQ1on5QII?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&e=N2u7F6).
+
+El equipo está integrado por Rafael Alexander Dominguez Vargas, Esteban Valentino Alvarez Falen, Henry Kevin Diaz Gutierrez y Adrian Emanuel Valerio Garcia. Se incorpora el enlace compartido por el equipo; la duración, la secuencia de intervención de cada integrante y la captura representativa se deben confirmar en la grabación.
+
+<!-- Agregar cuadro representativo del video, duración total, tiempos reales hh:mm:ss de retrospectiva y testimonios, y enlace de YouTube si corresponde. -->
+
