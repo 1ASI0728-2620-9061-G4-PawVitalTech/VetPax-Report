@@ -28,6 +28,50 @@ Asimismo, el diseño debe responder a los atributos de calidad identificados par
 El propósito del proceso ADD consiste, por tanto, en transformar estas necesidades funcionales y de calidad en drivers arquitectónicos que orienten posteriormente la evaluación de alternativas y la toma de decisiones de diseño.
 
 
+#### Uso de tecnologías emergentes y enfoques tecnológicos aplicados
+
+Como parte del propósito de diseño de VetPax, se incorporan tecnologías que permiten atender necesidades transversales de seguridad y automatización sin trasladar responsabilidades técnicas al núcleo del dominio. Se destacan dos integraciones: **Keycloak**, como proveedor centralizado de identidad, y **n8n**, como plataforma de automatización low-code para la recopilación de retroalimentación posterior a las citas veterinarias. Su selección responde a las necesidades de los segmentos objetivo y a los atributos de calidad definidos mediante ADD.
+
+**Keycloak — Gestión centralizada de identidad y acceso**
+
+VetPax utiliza Keycloak como proveedor de identidad especializado en Identity and Access Management (IAM). Su incorporación permite centralizar la autenticación de los usuarios, la administración de credenciales, la emisión de tokens y la gestión de roles mediante estándares como OAuth 2.0 y OpenID Connect. Las aplicaciones web y móvil utilizan este mecanismo para acceder a los servicios protegidos del backend según el perfil del usuario: propietario (`owner`), veterinario (`veterinarian`) o administrador de clínica (`clinic_administrator`).
+
+La selección de Keycloak evita desarrollar un mecanismo propio de autenticación y reduce el acoplamiento de las funcionalidades clínicas con la administración de credenciales. El backend conserva la responsabilidad de validar los tokens y aplicar las reglas de autorización del negocio. En particular, un veterinario autenticado puede acceder a la información de los pacientes autorizados de su clínica utilizando su propia identidad, sin iniciar sesión como propietario. El acceso clínico continúa condicionado a la pertenencia activa del profesional a la clínica y a la vinculación activa de esta con la mascota.
+
+Esta integración se relaciona con AD01 y AD22, así como con QAS04, QAS05 y QAS12. También contribuye al propósito de mantenibilidad e interoperabilidad de AD07 y AD17 al separar el proveedor de identidad de las reglas de negocio. La aplicación de estándares abiertos facilita la integración con distintos clientes sin exigir que las entidades del dominio dependan directamente de Keycloak.
+
+**n8n — Automatización low-code del cuestionario posterior a la cita veterinaria**
+
+VetPax incorpora n8n en el proceso de recopilación de retroalimentación del propietario después de una cita veterinaria. Una vez finalizada la cita, el propietario dispone de un cuestionario asociado a su experiencia de atención. La incorporación de este flujo permite obtener información que contribuya a identificar oportunidades de mejora en el servicio y en la experiencia del usuario, complementando las funcionalidades de seguimiento clínico de VetPax.
+
+n8n es una plataforma de automatización de workflows que permite conectar formularios, servicios y operaciones mediante una configuración visual y componentes reutilizables. Su elección frente al desarrollo de un mecanismo de encuestas completamente integrado en el backend responde a la posibilidad de gestionar y evolucionar el cuestionario de manera desacoplada, evitando introducir en los agregados clínicos responsabilidades relativas a la recopilación de opiniones.
+
+**Flujo funcional de la automatización.** El proceso parte de la finalización de una cita registrada en Appointment Management. Una vez que la aplicación presenta la cita finalizada al propietario, se habilita el acceso al cuestionario gestionado mediante n8n. El propietario responde voluntariamente las preguntas y envía su retroalimentación, que constituye información de evaluación del servicio, independiente de los diagnósticos, prescripciones e indicadores clínicos de la mascota. El siguiente cuadro presenta el flujo funcional y las responsabilidades arquitectónicas asociadas.
+
+| Etapa | Participante o componente | Responsabilidad |
+|---|---|---|
+| 1. Finalización de la cita | Appointment Management | Mantener el estado de la cita conforme a las reglas de negocio y a la confirmación del profesional autorizado. |
+| 2. Presentación del cuestionario | Mobile Application / propietario | Ofrecer el acceso al cuestionario posterior a la cita al propietario correspondiente. |
+| 3. Recopilación de retroalimentación | n8n | Gestionar el flujo del cuestionario y la recepción de las respuestas del propietario. |
+| 4. Evaluación del servicio | Equipo responsable de VetPax | Utilizar la retroalimentación para identificar oportunidades de mejora, respetando la privacidad de los participantes. |
+
+**Integración y límites arquitectónicos.** n8n actúa como un componente complementario de automatización y no como un nuevo bounded context. El agregado `Appointment` mantiene la propiedad del estado de la cita; Pet & Clinical Care conserva la propiedad de la información clínica; e IAM continúa gestionando la identidad y el acceso. Las respuestas del cuestionario no deben modificar el estado de las citas, los diagnósticos, los tratamientos ni los niveles de adherencia. Para preservar el desacoplamiento, cualquier intercambio adicional de información con el backend deberá realizarse mediante contratos explícitos, sin acceso directo de n8n a las tablas de los módulos.
+
+La integración debe limitar el intercambio de información a los datos estrictamente necesarios para la encuesta y evitar transmitir credenciales, tokens de acceso, diagnósticos o información clínica innecesaria. La participación del propietario debe ser voluntaria. Una indisponibilidad del cuestionario no debe impedir la finalización de una cita ni alterar los registros clínicos previamente confirmados.
+
+**Relación con los atributos de calidad del diseño**
+
+| Atributo de calidad | Driver / escenario asociado | Contribución esperada y criterio de verificación |
+|---|---|---|
+| Seguridad | AD01, AD22 / QAS04, QAS05, QAS12 | Keycloak proporciona la identidad autenticada y VetPax comprueba los permisos de negocio. El cuestionario debe respetar el acceso autorizado y la minimización de datos. |
+| Mantenibilidad y modificabilidad | AD07 / QAS07, QAS15 | La modificación de las preguntas o del workflow de n8n, sin cambiar el contrato funcional, debe poder realizarse con 0 cambios en los agregados y reglas de `VetPax.Domain`. |
+| Interoperabilidad | AD17 / QAS08 | Keycloak se integra mediante estándares de identidad abiertos; los intercambios adicionales con n8n deben utilizar contratos de integración definidos. |
+| Confiabilidad y aislamiento de fallos | AD18 / QAS09 | Una falla del flujo de retroalimentación debe generar 0 pérdidas o modificaciones de citas previamente persistidas. |
+
+La incorporación del cuestionario mediante n8n corresponde a una funcionalidad de retroalimentación posterior a la atención, mientras que los criterios de verificación anteriores establecen objetivos arquitectónicos para su evaluación. El mecanismo complementa la arquitectura principal de siete bounded contexts y no sustituye la integración de calendario prevista en TS15 ni el procesamiento de recordatorios mediante Firebase Cloud Messaging. Su descripción amplía el alcance tecnológico del Design Purpose sin redefinir los límites de los diagramas del diseño estratégico.
+
+**Referencias técnicas:** [Documentación oficial de n8n](https://docs.n8n.io/), [Keycloak — Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/), [Keycloak — Securing applications and services with OpenID Connect](https://www.keycloak.org/securing-apps/oidc-layers).
+
 ### **4.1.2. Attribute-Driven Design Inputs**
 
 El proceso de Attribute-Driven Design utiliza como entrada aquellos requisitos que poseen mayor influencia sobre la estructura y comportamiento de la arquitectura de VetPax.

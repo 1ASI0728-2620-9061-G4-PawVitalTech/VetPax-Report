@@ -25,8 +25,39 @@
 11. El control de versiones y la colaboración se desarrollaron mediante cinco repositorios de GitHub para el informe, el backend, la aplicación web, la aplicación móvil y la Landing Page. La revisión de **40 ramas** entre `main`, `develop` y `feature/*` permitió reconocer el trabajo por capacidad y su integración mediante *pull requests*, sin limitar el análisis a la rama principal. Esta trazabilidad vincula los cambios de código con la evolución de los productos digitales y complementa el seguimiento de las historias de Jira.
 
 12. La validación técnica del backend cuenta con una suite automatizada documentada mediante capturas del explorador de pruebas de JetBrains Rider: **274 elementos contabilizados, de los cuales 263 resultaron exitosos y 11 fueron omitidos o ignorados**, sin fallos visibles en dicha ejecución. Los casos abarcan pruebas de API, aplicación, dominio, infraestructura, integración y aceptación. En conjunto, los requisitos, las decisiones arquitectónicas, los modelos tácticos, los repositorios, las pruebas y las evidencias de despliegue conforman una base verificable para la evolución gradual de VetPax, distinguiendo los resultados observados de los atributos de calidad definidos como objetivos de diseño.
+13. Durante el **Sprint 2**, el equipo consolidó la integración de los productos digitales de VetPax, ampliando las funcionalidades relacionadas con la gestión de pacientes, historiales clínicos, tratamientos, planes de alimentación y citas veterinarias. Se mejoró el acceso del profesional veterinario a la información de los pacientes vinculados con su clínica, sin depender de la identidad del propietario y manteniendo las políticas de autorización del dominio.
+
+14. La implementación de **WebSockets** permitió incorporar mecanismos de comunicación en tiempo real entre los productos digitales. Las pruebas realizadas mediante Swagger y Postman permitieron observar la creación de citas y la recepción de eventos de actualización por parte del profesional veterinario correspondiente, proporcionando evidencia del funcionamiento del mecanismo de comunicación y de la separación de responsabilidades entre clientes.
+
+15. La integración de **Firebase Cloud Messaging (FCM)** permitió establecer la infraestructura necesaria para el envío de notificaciones push relacionadas con las actividades de seguimiento de las mascotas. Esta tecnología complementa los mecanismos de programación de recordatorios del backend y favorece el desacoplamiento entre las reglas de negocio y los servicios externos de comunicación.
+
+16. La incorporación de **n8n como tecnología emergente de automatización low-code** permitió desarrollar un workflow orientado a recopilar la satisfacción de los propietarios después de una cita veterinaria. El flujo integra un formulario de valoración con Google Sheets, facilitando el almacenamiento organizado de las respuestas y su posterior análisis. Esta automatización proporciona un mecanismo complementario de retroalimentación sin trasladar las reglas clínicas ni la gestión del estado de las citas fuera del dominio de VetPax.
+
+17. Las entrevistas de validación y la evaluación heurística permitieron orientar el refinamiento de las aplicaciones web y móvil. Se documentaron cuatro mejoras relacionadas con la consistencia visual, la organización de los elementos de navegación, la presentación de los formularios y la claridad de las interfaces. Estas modificaciones contribuyen a mejorar la experiencia de usuario y a responder a las necesidades de los segmentos objetivo.
+
+18. El desarrollo de VetPax permitió aplicar de manera integrada los conocimientos adquiridos en el curso de Arquitecturas de Software Emergentes, combinando Attribute-Driven Design, Domain-Driven Design, arquitectura hexagonal, gestión centralizada de identidad, comunicación en tiempo real y automatización de procesos. La incorporación de Keycloak y n8n demuestra cómo las tecnologías especializadas pueden complementar las capacidades del negocio sin incrementar innecesariamente el acoplamiento del dominio.
+
+19. Como resultado de las dos iteraciones de desarrollo, VetPax dispone de una base funcional y arquitectónica para continuar evolucionando como plataforma de seguimiento veterinario. Los avances obtenidos respaldan la viabilidad técnica de la propuesta de valor planteada mediante Lean UX. No obstante, la medición de su impacto sobre la adherencia a los tratamientos, la satisfacción de los propietarios y la continuidad del cuidado requiere un periodo adicional de utilización en condiciones reales.
+
+20. Como parte de la evolución futura del producto, se recomienda ampliar las pruebas automatizadas, ejecutar pruebas de carga y recuperación, fortalecer el monitoreo de las integraciones externas y analizar periódicamente las respuestas obtenidas mediante las encuestas de satisfacción. Estas actividades permitirán contrastar los resultados operativos con los atributos de calidad y las hipótesis de negocio definidos durante el proyecto.
 
 ---
+### Video About-the-Team
+
+El video About-the-Team presenta la experiencia del equipo PawVital Tech durante el desarrollo de VetPax, considerando los conocimientos adquiridos, las decisiones arquitectónicas adoptadas, los desafíos técnicos enfrentados y la colaboración durante las dos iteraciones del proyecto.
+
+Asimismo, constituye un espacio de reflexión sobre la aplicación de las metodologías y tecnologías estudiadas durante el curso, así como sobre las oportunidades de mejora identificadas durante el desarrollo de los productos digitales.
+
+**Integrantes del equipo:**
+
+- Esteban Valentino Alvarez Falen.
+- Henry Kevin Diaz Gutierrez.
+- Rafael Alexander Dominguez Vargas.
+- Adrian Emanuel Valerio Garcia.
+
+**Video About-the-Team:** [Visualizar video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQDAfa_NwjucS4aS7dasWDJiAe1X3BjV2qvHpJbQ1on5QII?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&e=N2u7F6)
+
+<!-- Agregar captura representativa del video y tiempos de intervención de cada integrante. -->
 
 ## Bibliografía
 
@@ -69,11 +100,20 @@
 - Flutter. (s. f.). *Flutter documentation*. https://docs.flutter.dev/
 - Netlify. (s. f.). *Netlify documentation*. https://docs.netlify.com/
 - GitHub. (s. f.). *GitHub Docs*. https://docs.github.com/
+- n8n. (s. f.). *n8n: Workflow automation platform*. https://n8n.io/
+- n8n. (s. f.). *n8n Documentation*. https://docs.n8n.io/
+- n8n. (s. f.). *n8n Form Trigger node*. https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/
+- n8n. (s. f.). *Google Sheets node*. https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/
+- Google. (s. f.). *Google Sheets API overview*. https://developers.google.com/sheets/api/guides/concepts
+- Postman. (s. f.). *Postman documentation*. https://learning.postman.com/
+- Atlassian. (s. f.). *Jira Software documentation*. https://support.atlassian.com/jira-software-cloud/
 
 ### Experiencia de usuario y desarrollo de producto
 
 - Gothelf, J., & Seiden, J. (2021). *Lean UX: Designing great products with agile teams*. O'Reilly Media.
 - Cohn, M. (2004). *User stories applied: For agile software development*. Addison-Wesley.
+- Nielsen, J. (s. f.). *10 usability heuristics for user interface design*. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
+- Nielsen, J. (s. f.). *Severity ratings for usability problems*. Nielsen Norman Group. https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
 
 ### Fuentes primarias del proyecto VetPax
 
@@ -82,6 +122,8 @@
 - PawVital Tech. (2026). *VetPax-Web_Application* [Repositorio de código fuente]. GitHub. https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application
 - PawVital Tech. (2026). *VetPax-Mobile_Application* [Repositorio de código fuente]. GitHub. https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application
 - PawVital Tech. (2026). *VetPax-Landing_Page* [Repositorio de código fuente]. GitHub. https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Landing_Page
+- PawVital Tech. (2026). *VetPax – Encuestas de satisfacción* [Hoja de cálculo]. Google Sheets. https://docs.google.com/spreadsheets/d/1JZBp2swJsG39fv0WufeDopj_AeIHvbyGIY2uyOydLDk/edit?usp=sharing
+- PawVital Tech. (2026). *VetPax – About-the-Product* [Video]. YouTube. https://youtu.be/BUdqrinShuk
 
 ---
 
@@ -109,12 +151,18 @@
 ### Enlaces de ejecución y documentación de servicios
 
 - **Landing Page de VetPax:** https://vetpax-landing-page.netlify.app/
-- **API REST de VetPax en Railway (dirección configurada en el backend):** https://vetpax-api-production.up.railway.app/
-- **Swagger UI (ruta configurada):** https://vetpax-api-production.up.railway.app/swagger/
-- **Especificación OpenAPI (ruta configurada):** https://vetpax-api-production.up.railway.app/openapi/v1.json
-- **Keycloak:** https://keycloak-production-91a6.up.railway.app/
 - **Web Application:** https://vetpax-web-application.netlify.app/
-- **Mobil Application:**https://drive.google.com/drive/folders/1N6InfHjUsmTkFHhGUPxsdaAsKK7jIarE?usp=sharing
+- **Mobile Application:** [Descargar aplicación móvil](https://drive.google.com/drive/folders/1N6InfHjUsmTkFHhGUPxsdaAsKK7jIarE?usp=sharing)
+- **Backend API – Railway:** https://vetpax-api-production.up.railway.app/
+- **Swagger UI:** https://vetpax-api-production.up.railway.app/swagger/
+- **Especificación OpenAPI:** https://vetpax-api-production.up.railway.app/openapi/v1.json
+- **Keycloak – Identity Provider:** https://keycloak-production-91a6.up.railway.app/
+- **Firebase Cloud Messaging:** https://firebase.google.com/docs/cloud-messaging
+- **n8n – Plataforma de automatización:** https://n8n.io/
+- **n8n – Documentación técnica:** https://docs.n8n.io/
+- **VetPax – Encuestas de satisfacción:** [Consultar hoja de respuestas generadas mediante n8n](https://docs.google.com/spreadsheets/d/1JZBp2swJsG39fv0WufeDopj_AeIHvbyGIY2uyOydLDk/edit?usp=sharing)
+- **Jira – Gestión del proyecto:** https://upc-arquitectura-grupo1.atlassian.net/
+- **Video About-the-Product:** https://youtu.be/BUdqrinShuk
 
 ### Pull requests representativos de integración
 
@@ -123,3 +171,10 @@
 - **Backend, PR #20:** [Integración de `develop`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/20).
 - **Aplicación web, PR #1:** [Integración de `develop`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/pull/1).
 - **Informe, PR #24:** [Integración de `feature/chapter-7`](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Report/pull/24).
+- **Backend, PR #22:** [Integración de funcionalidades de consulta de historial clínico veterinario](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/22).
+- **Backend, PR #24:** [Integración de consultas clínicas, medicación y alimentación](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/24).
+- **Backend, PR #34:** [Integración de actualizaciones mediante WebSockets](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/34).
+- **Backend, PR #38:** [Integración de Firebase y mejoras de confiabilidad de recordatorios](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/38).
+- **Backend, PR #44:** [Integración de validaciones de acceso a citas](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Backend/pull/44).
+- **Aplicación web, PR #2:** [Integración de develop – Sprint 2](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Web_Application/pull/2).
+- **Aplicación móvil, PR #1:** [Integración de develop – Sprint 2](https://github.com/1ASI0728-2620-9061-G4-PawVitalTech/VetPax-Mobile_Application/pull/1).
