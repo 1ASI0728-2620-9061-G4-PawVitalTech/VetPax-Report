@@ -1409,7 +1409,7 @@ El gráfico Contributors del repositorio de Landing Page permite observar la dis
 
 La validación se organiza en dos grupos: profesionales veterinarios y propietarios de mascotas geriátricas o con enfermedades crónicas. Se presenta el registro de seis segmentos de la grabación de entrevistas y la evaluación heurística de la experiencia de usuario.
 
-### 7.3.1. Diseño de Entrevistas
+Estas entrevistas permiten conocer la percepción de los usuarios sobre las funcionalidades implementadas, identificar posibles dificultades durante la navegación y evaluar si la plataforma responde a las necesidades relacionadas con el seguimiento clínico, la administración de medicamentos, los planes de alimentación y la gestión de citas veterinarias.
 
 El protocolo contempla presentación del participante, comprensión de la propuesta de valor, ejecución de tareas según el rol y valoración final. Las preguntas buscan identificar facilidad de uso, utilidad percibida y oportunidades de mejora en la Landing Page y en los productos digitales.
 
@@ -1421,7 +1421,40 @@ El protocolo contempla presentación del participante, comprensión de la propue
 
 La pauta incluye preguntas sobre los datos del participante, frecuencia de controles, herramientas actuales, comprensión de la interfaz y satisfacción. Se registran las observaciones y sugerencias sin convertirlas automáticamente en defectos heurísticos; cada problema se analiza según su impacto y evidencia.
 
-### 7.3.2. Registro de Entrevistas
+- ¿Te resultó fácil comprender la propuesta de VetPax y su utilidad para el trabajo veterinario?
+- ¿Te pareció sencilla la navegación por las diferentes secciones de la aplicación web?
+- ¿Pudiste identificar fácilmente las funcionalidades disponibles para gestionar los pacientes?
+- ¿La información presentada en el panel principal fue clara y fácil de interpretar?
+- ¿Tuviste alguna dificultad para encontrar o utilizar alguna funcionalidad?
+- ¿Consideras que la organización de la plataforma facilita las actividades habituales de una clínica veterinaria?
+
+##### Gestión de pacientes e historiales clínicos
+
+- ¿Te resultó sencillo visualizar el listado de pacientes registrados en la plataforma?
+- ¿Consideras útil disponer de información centralizada sobre los pacientes de la clínica?
+- ¿Te pareció clara y organizada la información del perfil clínico de cada mascota?
+- ¿Qué te pareció poder consultar el historial clínico de un paciente antes o durante una consulta?
+- ¿Consideras útil visualizar la evolución clínica de las mascotas mediante sus registros anteriores?
+- ¿Crees que esta funcionalidad facilitaría la continuidad del seguimiento de pacientes geriátricos o con enfermedades crónicas?
+
+##### Registro de atenciones clínicas
+
+- ¿Te resultó sencillo registrar una nueva atención clínica desde la plataforma?
+- ¿Consideras que los campos disponibles permiten registrar adecuadamente los diagnósticos, observaciones e indicaciones veterinarias?
+- ¿Te pareció clara la organización de la información durante el registro de una atención?
+- ¿Consideras importante que las atenciones registradas queden asociadas al historial clínico de cada mascota?
+- ¿Crees que esta funcionalidad ayudaría a mantener un registro más organizado de las consultas veterinarias?
+
+##### Gestión de citas y agenda veterinaria
+
+- ¿Te resultó sencillo visualizar las citas programadas desde la agenda de la plataforma?
+- ¿Consideras que la información de las citas está organizada de manera clara?
+- ¿Te pareció fácil identificar el estado de las citas programadas?
+- ¿Qué te pareció poder gestionar y actualizar el estado de las citas desde la plataforma?
+- ¿Consideras que esta funcionalidad facilitaría la organización de las actividades diarias de la clínica?
+- ¿Qué mejorarías en la gestión de la agenda veterinaria?
+
+##### Gestión de la clínica
 
 La grabación consolidada se encuentra en [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312318_upc_edu_pe/IQCn1PtAej46Sb8cfYTPa5_vAZsK_9Gv0gwzU-1tW4VorzU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEluZm8iOiJNeUZpbGVzTGlua0NvcHkifX0&e=OpksDm). La duración de los primeros cinco segmentos se calcula por diferencia entre los inicios consecutivos; la duración del último requiere conocer el final del video. Los resúmenes existentes se conservan y los datos de contexto previos se distinguen de las respuestas de validación.
 

@@ -1,0 +1,47 @@
+<div style="page-break-after: always;"></div>
+
+# Student Outcome
+
+**ABET – EAC – Student Outcome 3: Capacidad de comunicarse efectivamente con un rango de audiencias.**
+
+El curso contribuye al desarrollo del Student Outcome 3 de ABET – EAC, correspondiente a la capacidad de comunicarse efectivamente con diferentes audiencias. En VetPax, esta competencia se evidencia mediante la exposición oral de la problemática, la propuesta de solución, el diseño y los avances de implementación, así como mediante la elaboración colaborativa del informe técnico, los diagramas y la documentación de los productos digitales.
+
+Las actividades correspondientes a TB1, TP1 y TB2 permiten describir la evolución de la comunicación del equipo desde la identificación de necesidades y el diseño arquitectónico hasta la presentación de avances de desarrollo, integración, pruebas y despliegue de la solución.
+
+## Criterio 3.c1 — Comunicación oral
+
+**Criterio específico:** 3.c1. Comunica oralmente con efectividad a diferentes rangos de audiencia.
+
+| Integrante | Acciones realizadas |
+|---|---|
+| **Esteban Valentino Alvarez Falen** | **TB1:** Participó en la exposición del proyecto VetPax, comunicando la problemática identificada, la propuesta de solución y las principales funcionalidades dirigidas a propietarios y profesionales veterinarios. Explicó los avances con términos comprensibles para audiencias técnicas y no técnicas. **TP1:** Presentó avances de la experiencia de usuario, relacionando necesidades de los segmentos objetivo con wireframes, mock-ups y recorridos de navegación. **TB2:** Explicó los avances de la aplicación web Angular, particularmente la organización del dashboard, la navegación según el rol del usuario y las vistas relacionadas con la atención y el seguimiento clínico. Relacionó las decisiones de interfaz con los requisitos funcionales y los flujos del segmento veterinario. |
+| **Henry Kevin Diaz Gutierrez** | **TB1:** Expuso resultados del análisis de usuarios y de la definición de la solución, relacionando los hallazgos con las funcionalidades propuestas para VetPax. **TP1:** Participó en la explicación del diseño de experiencia de usuario, la organización de la información, los elementos visuales y los flujos de navegación. **TB2:** Comunicó los avances de los módulos de medicación y nutrición de la aplicación web, así como el desarrollo de funcionalidades de clínicas y citas en la aplicación móvil. Explicó la relación entre los componentes de interfaz, los contratos de la API REST y los escenarios de prueba asociados con estas funcionalidades. |
+| **Rafael Alexander Dominguez Vargas** | **TB1:** Participó en la explicación de los requisitos y decisiones arquitectónicas, utilizando User Stories, atributos de calidad y ejemplos del dominio para comunicar los fundamentos técnicos de VetPax. **TP1:** Explicó la arquitectura hexagonal, los bounded contexts y la separación de responsabilidades a partir de diagramas y ejemplos de procesos clínicos. **TB2:** Presentó los avances del backend ASP.NET Core, su organización modular y la integración de servicios REST. Describió la autenticación mediante Keycloak, la documentación OpenAPI/Swagger y la configuración del entorno de despliegue en Railway, vinculando estas decisiones con la seguridad, mantenibilidad y continuidad operativa de la solución. |
+| **Adrian Emanuel Valerio Garcia** | **TB1:** Participó en la presentación del diseño estratégico, explicando procesos del dominio y su representación mediante EventStorming. **TP1:** Describió la continuidad entre el diseño estratégico y táctico, utilizando diagramas de componentes, clases y persistencia para comunicar la organización del sistema. **TB2:** Explicó los avances de la aplicación web relacionados con la gestión de clínicas, la agenda veterinaria, la navegación autenticada y la preparación del despliegue. Asimismo, relacionó el desarrollo de interfaces móviles para propietarios con la experiencia de uso y la integración de los productos digitales de VetPax. |
+
+**Conclusiones del criterio 3.c1**
+
+**TB1:** La exposición permitió comunicar de manera organizada los resultados del análisis de la problemática, la identificación de necesidades y la especificación inicial de requisitos. El uso de ejemplos del contexto veterinario y artefactos visuales facilitó la comprensión de la propuesta por parte de audiencias con diferentes niveles de conocimiento técnico.
+
+**TP1:** La presentación del diseño estratégico, el diseño táctico y la experiencia de usuario permitió profundizar en la relación entre las necesidades de los segmentos objetivo y la arquitectura propuesta. Los diagramas, prototipos y recorridos de usuario facilitaron la explicación de decisiones técnicas y funcionales.
+
+**TB2:** La comunicación de los avances de implementación permitió vincular los diseños previamente presentados con componentes desarrollados en la aplicación web, la aplicación móvil y el backend. La explicación de los servicios REST, la autenticación, el despliegue, las funcionalidades y las evidencias de pruebas contribuyó a comunicar el estado técnico del proyecto de forma estructurada, distinguiendo los componentes implementados de los aspectos definidos a nivel de diseño.
+
+## Criterio 3.c2 — Comunicación escrita
+
+**Criterio específico:** 3.c2. Comunica por escrito con efectividad a diferentes rangos de audiencia.
+
+| Integrante | Acciones realizadas |
+|---|---|
+| **Esteban Valentino Alvarez Falen** | **TB1:** Participó en la elaboración y revisión del informe de VetPax, contribuyendo a documentar la problemática, la propuesta de solución y las características principales del producto mediante una redacción clara y estructurada. **TP1:** Contribuyó a la documentación de la experiencia de usuario, relacionando los componentes de interfaz, la arquitectura de información y los diseños visuales con las necesidades de los segmentos objetivo. **TB2:** Participó en la documentación de los avances de la aplicación web, describiendo los componentes del dashboard, la navegación por roles y las interfaces relacionadas con la gestión clínica. La información se vinculó con los requisitos y los artefactos de diseño para mantener la trazabilidad entre la propuesta y su implementación. |
+| **Henry Kevin Diaz Gutierrez** | **TB1:** Contribuyó a la redacción y organización de la información del análisis de usuarios, documentando los resultados y las necesidades identificadas de manera comprensible. **TP1:** Participó en la documentación de los lineamientos de diseño, wireframes, mock-ups y flujos de navegación de VetPax. **TB2:** Contribuyó a la documentación técnica de los módulos de medicación y nutrición de la aplicación web, así como de funcionalidades de citas y clínicas de la aplicación móvil. Describió componentes, integraciones y pruebas, empleando terminología consistente para facilitar el seguimiento de las funcionalidades desarrolladas. |
+| **Rafael Alexander Dominguez Vargas** | **TB1:** Participó en la documentación de requisitos y decisiones arquitectónicas mediante User Stories, Technical Stories, escenarios de atributos de calidad y Architectural Drivers. **TP1:** Contribuyó a la documentación del diseño táctico, describiendo las responsabilidades de los componentes, las capas arquitectónicas y las relaciones entre los elementos del dominio. **TB2:** Documentó aspectos de implementación y configuración del backend modular, incluyendo servicios REST, autenticación y autorización con Keycloak, documentación Swagger/OpenAPI y despliegue en Railway. Asimismo, contribuyó a vincular decisiones de arquitectura, reglas de dominio y evidencias de pruebas con los requisitos definidos para VetPax. |
+| **Adrian Emanuel Valerio Garcia** | **TB1:** Contribuyó a documentar el diseño estratégico de VetPax mediante la descripción de procesos del dominio y artefactos de arquitectura. **TP1:** Participó en la elaboración y revisión de la documentación de los bounded contexts, sus capas, entidades, agregados, contratos e interacciones. **TB2:** Participó en la documentación de los avances de la aplicación web, incluyendo gestión de clínicas, agenda, navegación autenticada y configuración de despliegue. Relacionó los cambios registrados en GitHub con las funcionalidades desarrolladas y con los flujos de usuario de los productos digitales. |
+
+**Conclusiones del criterio 3.c2**
+
+**TB1:** La elaboración colaborativa del informe permitió presentar de manera escrita las necesidades de los usuarios, los requisitos funcionales y las principales decisiones de diseño. El empleo de tablas, historias de usuario y diagramas favoreció la organización y trazabilidad de la información.
+
+**TP1:** La incorporación de los capítulos de diseño táctico y experiencia de usuario permitió explicar con mayor detalle las responsabilidades de los bounded contexts, los componentes y las interfaces. Los diagramas y prototipos sirvieron como apoyo para comunicar la solución a lectores técnicos y no técnicos.
+
+**TB2:** La documentación de los avances de desarrollo permitió relacionar los requisitos, el diseño arquitectónico y los productos implementados mediante repositorios, ramas, commits, pruebas y evidencias de ejecución y despliegue. El registro de la Landing Page publicada, la configuración del backend, las integraciones y los resultados observados de las pruebas fortaleció la precisión y verificabilidad del informe, sin confundir las capacidades diseñadas con las funcionalidades cuya ejecución ha sido documentada.
